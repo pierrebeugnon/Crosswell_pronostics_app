@@ -2,12 +2,14 @@ import { Link } from 'react-router-dom'
 import type { Course, Partant } from '@/types'
 import { cote as formatCote, pourcent, rang as formatRang } from '@/lib/format'
 import { arriveePredite, DEPUIS_LA_COURSE, lienPartant } from '@/lib/programme'
+import { nomPropre } from '@/lib/fiche'
 
 /**
- * La ligne sous le nom, là où la maquette met le jockey. La base ne le connaît
- * pas (design/INTEGRATION.md) : on y met la chance d'être placé, qu'on a.
+ * La ligne sous le nom, là où la maquette met le jockey : le jockey du jour
+ * (db/027) quand la matinée l'a relevé, sinon la chance d'être placé.
  */
 function sousLigne(p: Partant): string {
+  if (p.jockey) return nomPropre(p.jockey) ?? p.jockey
   return p.pPlace != null ? `placé ${pourcent(p.pPlace)}` : ''
 }
 

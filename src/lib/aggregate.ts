@@ -77,6 +77,7 @@ function versPartant(l: LignePrediction, marche: Map<number, number>): Partant {
     arrivee: l.actual_place,
     rapportGagnant: l.rapport_gagnant == null ? null : Number(l.rapport_gagnant),
     rapportPlace: l.rapport_place == null ? null : Number(l.rapport_place),
+    jockey: l.jockey?.trim() || null,
   }
 }
 

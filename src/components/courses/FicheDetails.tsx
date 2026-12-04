@@ -63,13 +63,14 @@ function Titre({ children, aside }: { children: React.ReactNode; aside?: React.R
 
 /**
  * L'entourage et les origines, en grille (3 colonnes, 2 sur téléphone). Le
- * jockey est celui de la DERNIÈRE course : la monte du jour n'est pas connue
- * (les engagements ne sont plus relevés).
+ * jockey est celui du JOUR quand la matinée l'a relevé (db/027), sinon celui de
+ * la dernière course, nommé comme tel.
  */
-export function Entourage({ fiche }: { fiche: Fiche }) {
+export function Entourage({ fiche, jockeyDuJour = null }: { fiche: Fiche; jockeyDuJour?: string | null }) {
   const derniere = fiche.performances[0]
+  const jockey = jockeyDuJour ?? derniere?.jockey ?? null
   const cases = [
-    { libelle: 'Dernier jockey', valeur: nomPropre(derniere?.jockey ?? null), lien: derniere?.jockey ? lienPro('jockey', derniere.jockey) : null },
+    { libelle: jockeyDuJour ? 'Jockey du jour' : 'Dernier jockey', valeur: nomPropre(jockey), lien: jockey ? lienPro('jockey', jockey) : null },
     { libelle: 'Entraîneur', valeur: nomPropre(derniere?.entraineur ?? null), lien: derniere?.entraineur ? lienPro('entraineur', derniere.entraineur) : null },
     { libelle: 'Père', valeur: nomPropre(fiche.profil?.pere ?? null) },
     { libelle: 'Mère', valeur: nomPropre(fiche.profil?.mere ?? null) },

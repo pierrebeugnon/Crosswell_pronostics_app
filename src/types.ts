@@ -50,6 +50,13 @@ export interface LignePrediction {
    * sur une base où la migration manque, aucune course n'est nommée offerte.
    */
   offerte?: boolean | null
+  /**
+   * Le jockey du jour (`db/027`), celui que nos modèles lisent sur la page des
+   * partants France Galop. NULL avant le 05/12/2026, en mode engagés ou si la
+   * monte n'est pas déclarée. Optionnel : sans la migration, on retombe sur le
+   * dernier jockey de la fiche.
+   */
+  jockey?: string | null
 }
 
 export type TypeCourse = 'Handicap' | 'Réclamer' | 'Conditions' | 'Groupe & Listed'
@@ -83,6 +90,8 @@ export interface Partant {
   arrivee: number | null
   rapportGagnant: number | null
   rapportPlace: number | null
+  /** Le jockey du jour (voir `LignePrediction.jockey`), ou null. */
+  jockey: string | null
 }
 
 /** Une course, telle que la plateforme la présente. */

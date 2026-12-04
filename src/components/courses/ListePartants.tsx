@@ -8,6 +8,7 @@ import { BarreProba } from '@/components/ui/BarreProba'
 import { FlecheCote, PastilleSimulee } from '@/components/courses/EvolutionCote'
 import { flecheCote, heureMinute, type HistoriqueCote, type PointCote } from '@/lib/cotes'
 import { CaseComparer, type Comparaison } from '@/components/courses/Comparateur'
+import { nomPropre } from '@/lib/fiche'
 
 /* Les colonnes de la maquette, avec ou sans la colonne « Arrivée ». La colonne
    de cases à cocher du comparateur n'y est pas : il n'existe pas encore. */
@@ -169,9 +170,14 @@ export function ListePartants({
               <span className="num w-[2.125rem] h-[2.125rem] rounded-[9px] bg-raised border border-line-strong grid place-items-center text-sm font-bold">
                 {p.numero}
               </span>
-              <span className="min-w-0 flex items-center gap-2">
-                <span className="text-[0.9375rem] font-semibold truncate">{p.nom}</span>
-                {p.nonPartant && <NonPartant />}
+              <span className="min-w-0 flex flex-col">
+                <span className="min-w-0 flex items-center gap-2">
+                  <span className="text-[0.9375rem] font-semibold truncate">{p.nom}</span>
+                  {p.nonPartant && <NonPartant />}
+                </span>
+                {p.jockey && (
+                  <span className="text-xs font-medium text-faint truncate">{nomPropre(p.jockey)}</span>
+                )}
               </span>
               <span className="flex items-center gap-3">
                 <BarreProba
@@ -227,6 +233,9 @@ export function ListePartants({
                   {p.nonPartant && <NonPartant />}
                   {p.value && <Ecart petit />}
                 </span>
+                {p.jockey && (
+                  <span className="-mt-1 text-xs font-medium text-faint truncate">{nomPropre(p.jockey)}</span>
+                )}
                 <BarreProba
                   valeur={p.nonPartant ? null : p.pWin}
                   maximum={maximum}

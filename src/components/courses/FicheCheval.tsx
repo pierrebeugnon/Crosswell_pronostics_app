@@ -155,7 +155,7 @@ export function FicheCheval({
         )}
 
         {details.etat === 'chargement' && <SqueletteFiche />}
-        {fiche && <Entourage fiche={fiche} />}
+        {fiche && <Entourage fiche={fiche} jockeyDuJour={p.jockey} />}
         {details.etat === 'indisponible' && (
           <p className="text-[0.8125rem] font-medium text-faint">
             Profil et performances indisponibles pour ce cheval pour le moment.
@@ -256,8 +256,11 @@ export function FicheCheval({
         </section>
 
         <p className="text-xs text-faint leading-relaxed">
-          Profil, origines, entourage et performances : source France Galop. La monte du jour n’est pas connue :
-          le jockey indiqué est celui de la dernière course. {NOTE_NON_PARTANTS}
+          Profil, origines, entourage et performances : source France Galop.{' '}
+          {p.jockey
+            ? 'Le jockey du jour est celui de la page des partants au moment de notre pronostic.'
+            : 'La monte du jour n’est pas encore connue : le jockey indiqué est celui de la dernière course.'}{' '}
+          {NOTE_NON_PARTANTS}
         </p>
       </aside>
     </div>

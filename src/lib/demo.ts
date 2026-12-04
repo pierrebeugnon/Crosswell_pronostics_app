@@ -224,6 +224,9 @@ export function lignesDemo(): LignePrediction[] {
             rang_effectif: retire[i] ? null : rangAuDepart,
             heure_depart: heure,
             quinte,
+            // Le jockey du jour (db/027), tiré sans toucher au générateur : les
+            // tirages des autres colonnes restent ceux d'avant.
+            jockey: `${'ATLMS'[(j * 3 + c + i) % 5]}. ${NOMS_DEMO[(j * 31 + c * 7 + i) % NOMS_DEMO.length]}`,
           })
         }
       }
