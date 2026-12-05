@@ -80,6 +80,18 @@ import { pourcent } from '@/lib/format'
  *   mais le texte ne le dit pas : consigne du fondateur, ne pas la présenter
  *   comme notre course la plus sûre (voir `course-offerte.tsx`).
  *
+ * RELECTURE DU 05/12/2026 (publication décalée du 22/11) : chiffres refaits
+ * sur `resultats_publics`, courses jugées du 10/11 au 04/12, mêmes règles que
+ * ci-dessus : 460 courses sur 25 journées ; Faible 263 (57 %), Moyenne 173
+ * (38 %), Élevée 24 (5 %) ; 11 journées sur 25 avec au moins une Élevée ;
+ * peloton très ouvert 89 (19 %, « environ une sur cinq »), 3,6 par journée,
+ * de 0 à 8, 23 journées sur 25 ; 1 766 courses jugées depuis le 11/09.
+ * L'échelle Élevée > Moyenne > Faible tient sur tout l'historique et sur les
+ * 30 derniers jours, en victoire comme en place ; depuis le 10/11 seulement,
+ * Élevée et Moyenne sont à égalité en victoire (24 courses Élevée) : la
+ * phrase reste au passé, sur l'ensemble. « Peloton très ouvert » vérifié
+ * dans le bundle de production de l'app le 05/12 (seuils 46/27 aussi).
+ *
  * CE QUI N'EST PAS ÉCRIT, ET POURQUOI
  * - La capture du panneau de « Nos résultats » : elle affiche des taux, même
  *   fictifs, sans dire quel indicateur, et n'a pas de ligne « Élevée ».
@@ -195,12 +207,15 @@ export default function NiveauConfiance() {
 
       <H2 id="une-journee">Toutes les courses ne se lisent pas de la même façon</H2>
       <P>
-        Les trois niveaux ne reviennent pas aussi souvent. Du 10 au 22 novembre 2026, un peu plus d’une course jugée sur
-        deux était en confiance faible, plus d’une sur trois en confiance moyenne, et moins d’une sur dix en confiance
-        élevée.
+        Les trois niveaux ne reviennent pas aussi souvent. Du 10 novembre au 4 décembre 2026, un peu plus d’une course
+        jugée sur deux était en confiance faible, plus d’une sur trois en confiance moyenne, et moins d’une sur dix en
+        confiance élevée.
       </P>
-      <Chiffre valeur="7 sur 13" source="Courses jugées du 10 au 22 novembre 2026, relevé du 22 novembre 2026">
-        Sur ces treize journées, sept ont compté au moins une course en confiance élevée. Ce niveau ne s’accorde pas
+      <Chiffre
+        valeur="11 sur 25"
+        source="Courses jugées du 10 novembre au 4 décembre 2026, relevé du 5 décembre 2026"
+      >
+        Sur ces vingt-cinq journées, onze ont compté au moins une course en confiance élevée. Ce niveau ne s’accorde pas
         d’office&nbsp;: quand ses trois barres s’allument, ce sont les chances qui le disent.
       </Chiffre>
       <P>
@@ -232,9 +247,12 @@ export default function NiveauConfiance() {
             pas un verdict&nbsp;: la course reste chiffrée cheval par cheval, et vous savez avant le départ qu’elle se
             lit comme un ensemble de chances proches.
           </P>
-          <Chiffre valeur="≈ 1 sur 6" source="Courses jugées du 10 au 22 novembre 2026, relevé du 22 novembre 2026">
-            Environ une course sur six présentait un peloton très ouvert sur la période, soit près de quatre par journée
-            en moyenne&nbsp;; douze journées sur treize en ont compté au moins une.
+          <Chiffre
+            valeur="≈ 1 sur 5"
+            source="Courses jugées du 10 novembre au 4 décembre 2026, relevé du 5 décembre 2026"
+          >
+            Environ une course sur cinq présentait un peloton très ouvert sur la période, soit plus de trois par journée
+            en moyenne&nbsp;; vingt-trois journées sur vingt-cinq en ont compté au moins une.
           </Chiffre>
         </>
       )}
@@ -254,7 +272,7 @@ export default function NiveauConfiance() {
         place. Il se filtre comme le reste de la page&nbsp;: par mois, type de course, distance ou hippodrome.
       </P>
       <P>
-        Rien n’y est écarté&nbsp;: au 22 novembre 2026, plus de 1&nbsp;500 courses jugées depuis le 11 septembre y sont
+        Rien n’y est écarté&nbsp;: au 5 décembre 2026, plus de 1&nbsp;700 courses jugées depuis le 11 septembre y sont
         rangées. À cette date, l’échelle tenait sur l’ensemble&nbsp;: plus le niveau était élevé, plus notre favori
         s’était imposé souvent, et plus souvent il avait fini dans les trois premiers. Les taux se lisent dans
         l’application, toujours avec leur effectif, et notre article pour{' '}

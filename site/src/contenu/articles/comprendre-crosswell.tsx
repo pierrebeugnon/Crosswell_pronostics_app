@@ -71,8 +71,9 @@ export default function ComprendreCrosswell() {
       <P>
         Chaque course porte un niveau de confiance&nbsp;: élevé quand notre favori atteint{' '}
         {pourcent(SEUILS_CONFIANCE.elevee)}&nbsp;% de chances de victoire, moyen dès{' '}
-        {pourcent(SEUILS_CONFIANCE.moyenne)}&nbsp;%. Le programme se trie de lui-même&nbsp;: vous voyez tout de suite les
-        courses où le modèle se prononce le plus nettement.
+        {pourcent(SEUILS_CONFIANCE.moyenne)}&nbsp;%.
+        Affiché en tête de chaque course, il vous dit avant le départ où notre favori se détache.{' '}
+        <Link to="/blog/niveau-confiance-pronostic-hippique">Le niveau de confiance en détail</Link>.
       </P>
 
       <H3>Le Quinté+ du jour, repéré</H3>

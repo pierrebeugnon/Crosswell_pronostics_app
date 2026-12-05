@@ -7,6 +7,7 @@ import {
   MARGE_ECART,
   NOTE_NON_PARTANTS,
   RYTHME_PUBLICATION_COURT,
+  SEUIL_PELOTON_OUVERT,
   SEUILS_CONFIANCE,
   URL_INSCRIPTION,
 } from '@/config/site'
@@ -192,7 +193,7 @@ const NIVEAUX = [
   {
     niveau: 1,
     libelle: 'Faible',
-    texte: `Le favori a moins de ${pourcent(SEUILS_CONFIANCE.moyenne)} de chances. Course très ouverte, et nous le signalons.`,
+    texte: `Le favori a moins de ${pourcent(SEUILS_CONFIANCE.moyenne)} de chances. Les chances se partagent ; sous ${pourcent(SEUIL_PELOTON_OUVERT)}, nous signalons un peloton très ouvert.`,
   },
 ]
 
