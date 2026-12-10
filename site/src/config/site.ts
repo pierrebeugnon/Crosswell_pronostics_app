@@ -211,6 +211,16 @@ export const AVERTISSEMENT = {
  * `rcs` reprend le SIREN, greffe du siège ; à confirmer sur le Kbis.
  * Les champs manquants restent dits manquants, jamais inventés.
  */
+/**
+ * NOS COMPTES SUR LES RÉSEAUX, liés depuis le pied de page. Le même lien est
+ * recopié dans `sameAs` des données structurées de l'accueil
+ * (`scripts/apres-build.mjs`, qui ne sait pas lire ce fichier) : le changer
+ * aux deux endroits.
+ */
+export const RESEAUX = {
+  x: { compte: '@CrosswellProno', url: 'https://x.com/CrosswellProno' },
+} as const
+
 export const EDITEUR = {
   raisonSociale: 'CROSSWELL',
   formeJuridique: 'SAS, société par actions simplifiée',

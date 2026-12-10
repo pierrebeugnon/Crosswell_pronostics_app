@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import { LienEntree } from '@/components/layout/EnTete'
 import { ENTREES, LEGAL, type Entree } from '@/components/layout/Navigation'
-import { AVERTISSEMENT, EDITEUR } from '@/config/site'
+import { AVERTISSEMENT, EDITEUR, RESEAUX } from '@/config/site'
 
 function Colonne({ titre, entrees }: { titre: string; entrees: readonly Entree[] }) {
   return (
@@ -38,6 +38,18 @@ export function PiedDePage() {
             Crosswell Pronostics publie des probabilités sur les courses hippiques françaises, et ce
             qu’elles valent une fois les courses courues.
           </p>
+          <a
+            href={RESEAUX.x.url}
+            target="_blank"
+            rel="noopener noreferrer me"
+            aria-label={`Suivre Crosswell Pronostics sur X : ${RESEAUX.x.compte}`}
+            className="self-start inline-flex items-center gap-2 min-h-6 text-sm font-semibold text-soft hover:text-accent transition-colors"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="w-4 h-4 fill-current">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            {RESEAUX.x.compte}
+          </a>
         </div>
         <div className="grid grid-cols-2 gap-6 lg:flex lg:gap-[4.5rem]">
           <Colonne titre="Produit" entrees={ENTREES} />

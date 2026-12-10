@@ -286,6 +286,8 @@ function donneesAccueil(url) {
     url,
     logo: `${ORIGINE}/favicon.svg`,
     description: DESCRIPTION_ACCUEIL,
+    // Recopié de RESEAUX dans `src/config/site.ts` : changer les deux ensemble.
+    sameAs: ['https://x.com/CrosswellProno'],
   }
 
   const siteWeb = {
