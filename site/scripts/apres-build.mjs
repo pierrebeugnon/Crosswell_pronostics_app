@@ -51,7 +51,7 @@ const DIST_SERVEUR = join(ICI, '..', 'dist-serveur')
  * fonction `api/resultats` sert cette tête sur `/resultats`, et deux copies
  * d'un même titre finissent toujours par diverger.
  */
-const { rendre, teteRubrique, teteStatistiques, TETE_OUTIL_COTE } = await import(
+const { rendre, teteRubrique, teteStatistiques, teteCalendrier, TETE_OUTIL_COTE } = await import(
   pathToFileURL(join(DIST_SERVEUR, 'entree-serveur.js')).href
 )
 const RUBRIQUE = teteRubrique()
@@ -147,6 +147,15 @@ const PAGES = [
     chemin: '/statistiques',
     titre: teteStatistiques('').titre,
     description: teteStatistiques('').description,
+    priorite: '0.8',
+    sansFichier: true,
+  },
+  // Le calendrier des courses à venir : même raison, rendu par `api/resultats`.
+  // Les pages des prix sont dans `/sitemap-prix.xml`, servi par une fonction.
+  {
+    chemin: '/prix',
+    titre: teteCalendrier('').titre,
+    description: teteCalendrier('').description,
     priorite: '0.8',
     sansFichier: true,
   },
@@ -411,7 +420,7 @@ function sitemapPages() {
  * L'adresse ne change pas : c'est celle déclarée à la Search Console.
  */
 function indexSitemaps() {
-  const entrees = ['sitemap-pages.xml', 'sitemap-resultats.xml']
+  const entrees = ['sitemap-pages.xml', 'sitemap-resultats.xml', 'sitemap-prix.xml']
     .map((f) => `  <sitemap>\n    <loc>${ORIGINE}/${f}</loc>\n  </sitemap>`)
     .join('\n')
 

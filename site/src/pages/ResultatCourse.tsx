@@ -29,6 +29,7 @@ import { chargerJournee } from '@/services/resultats'
 import { useDonneesInitiales } from '@/lib/donnees-initiales'
 import { decrire } from '@/lib/resultats-seo'
 import { useTitre } from '@/lib/useTitre'
+import { cheminPrix, slugPrix } from '@/lib/prix'
 
 /**
  * L'ARRIVÉE D'UNE COURSE — `/resultats/AAAA-MM-JJ/{hippodrome}/c{n}-{slug}`.
@@ -451,6 +452,23 @@ export default function ResultatCourse() {
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {/* La page du prix : sa prochaine édition et les précédentes (db/028).
+          Le slug du nom des résultats retrouve la fiche du programme pour
+          1 868 courses sur 1 872 publiées du 11/09 au 09/12/2026. */}
+      {course.nom && slugPrix(course.nom) && (
+        <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 rounded-2xl bg-surface border border-line">
+          <span className="text-[0.9375rem] font-medium text-muted">
+            Le {formatNomCourse(course.nom, course.numero)}&nbsp;: sa prochaine édition et les précédentes.
+          </span>
+          <Link
+            to={cheminPrix(slugPrix(course.nom))}
+            className="shrink-0 text-[0.9375rem] font-bold text-accent hover:text-accent-hover"
+          >
+            Voir le prix
+          </Link>
         </section>
       )}
 

@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import type { JourneePublique } from '@/lib/resultats'
 import type { Statistiques } from '@/lib/statistiques'
+import type { LigneCalendrier, PagePrix } from '@/lib/prix'
 
 /**
  * LES DONNÉES DÉJÀ CHARGÉES — le pont entre le rendu serveur et le navigateur.
@@ -28,6 +29,10 @@ export interface DonneesInitiales {
   journee?: JourneePublique
   journees?: string[]
   statistiques?: Statistiques
+  /** La page d'un prix (`/prix/<slug>`, db/028). */
+  prix?: PagePrix
+  /** Le calendrier des courses à venir (`/prix`). */
+  calendrier?: LigneCalendrier[]
 }
 
 /** La clé, écrite une fois : le serveur l'émet, le client la lit. */

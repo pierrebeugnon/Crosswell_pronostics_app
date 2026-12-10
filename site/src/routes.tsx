@@ -12,6 +12,8 @@ import ArchivesResultats from '@/pages/ArchivesResultats'
 import Statistiques from '@/pages/Statistiques'
 import OutilCote from '@/pages/OutilCote'
 import ResultatCourse from '@/pages/ResultatCourse'
+import CalendrierPrix from '@/pages/CalendrierPrix'
+import Prix from '@/pages/Prix'
 import NonTrouve from '@/pages/NonTrouve'
 
 /**
@@ -42,6 +44,10 @@ export const ROUTES: RouteObject[] = [
       { path: 'resultats/:jour/:lieu/:course', element: <ResultatCourse /> },
       // Rendue par la même fonction, à partir des mêmes vues publiques.
       { path: 'statistiques', element: <Statistiques /> },
+      // Le calendrier et les prix à venir (db/028) : rendus aussi par
+      // `api/resultats`, sans fichier statique.
+      { path: 'prix', element: <CalendrierPrix /> },
+      { path: 'prix/:slug', element: <Prix /> },
       { path: 'outils/cote-probabilite', element: <OutilCote /> },
       { path: 'mentions-legales', element: <MentionsLegales /> },
       { path: 'confidentialite', element: <Confidentialite /> },

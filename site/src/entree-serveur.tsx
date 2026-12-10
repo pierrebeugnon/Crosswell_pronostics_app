@@ -42,6 +42,8 @@ export {
 } from '@/services/resultats'
 export { analyser, courseDemandee, decrire, teteRubrique, teteStatistiques } from '@/lib/resultats-seo'
 export { TETE_OUTIL_COTE } from '@/lib/cotes'
+export { chargerCalendrier, chargerPrix } from '@/services/prix'
+export { CHEMIN_PRIX, analyserPrix, cheminPrix, teteCalendrier, tetePrix } from '@/lib/prix'
 export type { Demande, Tete } from '@/lib/resultats-seo'
 export type { DonneesInitiales } from '@/lib/donnees-initiales'
 export type { CoursePublique, JourneePublique } from '@/lib/resultats'

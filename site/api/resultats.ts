@@ -1,6 +1,12 @@
 import {
   TOUTES_LES_JOURNEES,
   analyser,
+  analyserPrix,
+  chargerCalendrier,
+  chargerPrix,
+  cheminPrix,
+  teteCalendrier,
+  tetePrix,
   chargerJournee,
   chargerJourneesDisponibles,
   chargerStatistiques,
@@ -197,10 +203,59 @@ async function servirStatistiques(chemin: string): Promise<Response> {
   }
 }
 
+/**
+ * LE CALENDRIER ET LES PAGES DES PRIX (db/028). Le programme bouge dans la
+ * journée (engagés, partants, heure) : une heure de cache côté CDN, un jour de
+ * service périmé pendant la revalidation.
+ *
+ * Une adresse de prix mal écrite (capitales, accents) est redressée par une 301
+ * vers son slug ; un slug qui ne désigne aucune édition est un vrai 404.
+ */
+async function servirPrix(chemin: string): Promise<Response> {
+  const demande = analyserPrix(chemin)
+  if (!demande) return introuvable()
+  const cachePrix = 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
+
+  try {
+    if ('calendrier' in demande) {
+      const calendrier = await chargerCalendrier()
+      const { corps, donnees: balise } = rendre('/prix', { calendrier })
+      return new Response(assembler(teteCalendrier(ORIGINE, calendrier), corps, balise), {
+        status: 200,
+        headers: enTetes(cachePrix),
+      })
+    }
+
+    const canonique = cheminPrix(demande.slug)
+    const normalise = chemin.split('?')[0].replace(/\/+$/, '')
+    if (normalise !== canonique) {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: `${ORIGINE}${canonique}`, 'Cache-Control': cachePrix },
+      })
+    }
+
+    const prix = await chargerPrix(demande.slug)
+    if (!prix) return introuvable()
+    const { corps, donnees: balise } = rendre(canonique, { prix })
+    return new Response(assembler(tetePrix(prix, ORIGINE), corps, balise), {
+      status: 200,
+      headers: enTetes(cachePrix),
+    })
+  } catch (e) {
+    console.error('api/resultats', chemin, e)
+    return new Response(INTROUVABLE, {
+      status: 503,
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    })
+  }
+}
+
 async function servir(request: Request): Promise<Response> {
   const chemin = new URL(request.url).searchParams.get('chemin') ?? '/resultats'
 
   if (chemin === '/statistiques') return servirStatistiques(chemin)
+  if (chemin === '/prix' || chemin.startsWith('/prix/')) return servirPrix(chemin)
 
   const demande = analyser(chemin)
   if (!demande) return introuvable()

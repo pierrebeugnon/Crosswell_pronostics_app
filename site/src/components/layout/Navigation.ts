@@ -44,6 +44,16 @@ export const ENTREES: readonly Entree[] = [
     description: 'Favoris, disciplines, pelotons, hippodromes',
   },
   {
+    // Rendu par `api/resultats` (db/028) : vraie navigation, comme les
+    // statistiques, pour servir la page déjà rendue plutôt que 1 200 lignes
+    // lues depuis le navigateur.
+    libelle: 'Calendrier des courses',
+    vers: '/prix',
+    externe: true,
+    horsBarre: true,
+    description: 'Tous les prix à venir, avec date et conditions',
+  },
+  {
     libelle: 'Convertir une cote',
     vers: '/outils/cote-probabilite',
     horsBarre: true,

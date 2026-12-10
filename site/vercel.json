@@ -21,7 +21,10 @@
   ],
   "rewrites": [
     { "source": "/sitemap-resultats.xml", "destination": "/api/sitemap-resultats" },
+    { "source": "/sitemap-prix.xml", "destination": "/api/sitemap-prix" },
     { "source": "/statistiques", "destination": "/api/resultats?chemin=/statistiques" },
+    { "source": "/prix", "destination": "/api/resultats?chemin=/prix" },
+    { "source": "/prix/:chemin*", "destination": "/api/resultats?chemin=/prix/:chemin*" },
     { "source": "/resultats", "destination": "/api/resultats?chemin=/resultats" },
     { "source": "/resultats/:chemin*", "destination": "/api/resultats?chemin=/resultats/:chemin*" }
   ],

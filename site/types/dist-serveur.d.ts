@@ -53,10 +53,22 @@ declare module '*/dist-serveur/entree-serveur.js' {
     fin: string
   }
 
+  /** Opaques ici aussi (db/028) : seuls le slug et la date sont lus. */
+  export interface PagePrix {
+    slug: string
+    nom: string
+  }
+  export interface LigneCalendrier {
+    slug: string
+    date: string
+  }
+
   export interface DonneesInitiales {
     journee?: JourneePublique
     journees?: string[]
     statistiques?: Statistiques
+    prix?: PagePrix
+    calendrier?: LigneCalendrier[]
   }
 
   export interface Demande {
@@ -102,6 +114,13 @@ declare module '*/dist-serveur/entree-serveur.js' {
   export function cheminCourse(course: AdresseCourse): string
   export function cheminJournee(jour: string): string
   export function instantParis(): { jour: string; minutes: number }
+  export const CHEMIN_PRIX: string
+  export function analyserPrix(chemin: string): { calendrier: true } | { slug: string } | null
+  export function cheminPrix(slug: string): string
+  export function chargerPrix(slug: string): Promise<PagePrix | null>
+  export function chargerCalendrier(): Promise<LigneCalendrier[]>
+  export function tetePrix(page: PagePrix, origine?: string): Tete
+  export function teteCalendrier(origine?: string, lignes?: LigneCalendrier[]): Tete
 }
 
 declare module '*/dist-serveur/coquille.js' {
