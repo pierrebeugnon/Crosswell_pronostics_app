@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { BandeauEssai } from '@/components/layout/BandeauEssai'
 import { EnTete } from '@/components/layout/EnTete'
 import { PiedDePage } from '@/components/layout/PiedDePage'
 
@@ -30,6 +31,7 @@ export function Coquille() {
 
   return (
     <div className="min-h-full flex flex-col">
+      <BandeauEssai />
       <EnTete />
       <main key={pathname} className="fondu-route flex-1 w-full">
         <Outlet />

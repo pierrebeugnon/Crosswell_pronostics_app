@@ -20,7 +20,8 @@
 export type Pass = 'jour' | 'mois' | 'an'
 export const PASS: readonly Pass[] = ['jour', 'mois', 'an']
 
-export type Statut = 'aucun' | 'offert' | 'actif' | 'resiliation_programmee' | 'impaye' | 'expire'
+/** `essai` (db/029) : 7 jours à l'inscription ; tout achat réécrit la ligne, aucune garde ne le protège. */
+export type Statut = 'aucun' | 'offert' | 'essai' | 'actif' | 'resiliation_programmee' | 'impaye' | 'expire'
 
 export interface LigneAbonnement {
   user_id: string
@@ -212,7 +213,10 @@ export function decisionPassJour(
     return { action: 'ignorer', motif: 'Pass 1 jour payé pendant un abonnement en cours.' }
   }
 
-  const finActuelle = actuel?.formule === 'jour' && actuel.acces_jusqua ? new Date(actuel.acces_jusqua).getTime() : null
+  // Un Pass 1 jour acheté pendant l'essai (db/029) s'ajoute à ce qui reste de
+  // l'essai, comme à un Pass en cours : payer ne doit rien faire perdre.
+  const prolongeable = actuel?.formule === 'jour' || actuel?.statut === 'essai'
+  const finActuelle = prolongeable && actuel?.acces_jusqua ? new Date(actuel.acces_jusqua).getTime() : null
   const prolonge = finActuelle !== null && Number.isFinite(finActuelle) && finActuelle > maintenantMs
   const nouvelleFin = prolonge ? finActuelle! + JOUR_MS : maintenantMs + JOUR_MS
 

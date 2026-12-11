@@ -237,6 +237,10 @@ const QUESTIONS: Question[] = [
     r: 'Des programmes et des résultats officiels des courses françaises de galop, et des performances publiées par France Galop pour les fiches des chevaux, des jockeys et des entraîneurs. Nous ne sommes pas partenaires de France Galop. Les cotes sont celles de clôture, relevées après la course ; depuis août 2026, environ quatre réunions sur dix n’en ont pas.',
   },
   {
+    q: 'Y a-t-il un essai gratuit ?',
+    r: 'Oui. À l’inscription, vous avez 7 jours d’accès complet, exactement ce qu’ouvre un Pass : toutes les courses, tous les partants, les fiches et le comparateur. Aucune carte bancaire n’est demandée et rien ne se renouvelle : au bout de 7 jours, votre compte passe à la formule gratuite, avec une course offerte chaque jour, sauf si vous choisissez un Pass.',
+  },
+  {
     q: 'Quelle différence entre les Pass ?',
     r: `Les trois Pass ouvrent exactement les mêmes pronostics, sur toutes les courses du jour. Le Pass 1 jour (${prixDe('jour')}) est un paiement unique qui donne accès à tout pendant 24 h, sans renouvellement. Le Pass mensuel (${prixDe('mois')}) et le Pass annuel (${prixDe('an')}, soit 8,25 € par mois) se renouvellent aussi longtemps que vous le souhaitez.`,
   },
@@ -318,7 +322,7 @@ export default function Accueil() {
               href={URL_INSCRIPTION}
               className="h-[3.375rem] px-7 rounded-full bg-accent text-accent-ink flex items-center justify-center text-[0.9375rem] font-bold hover:bg-accent-hover transition-colors"
             >
-              Essayer gratuitement
+              Essayer 7 jours gratuitement
             </a>
             <Link
               to="/methode"
@@ -328,7 +332,8 @@ export default function Accueil() {
             </Link>
           </div>
           <span className="text-[0.8125rem] font-medium text-faint">
-            Un pronostic complet offert chaque jour · sans carte bancaire · accès à partir de {AVERTISSEMENT.ageMinimum}&nbsp;ans
+            7 jours d’accès complet offerts · sans carte bancaire · puis un pronostic offert chaque jour · accès à partir de{' '}
+            {AVERTISSEMENT.ageMinimum}&nbsp;ans
           </span>
         </div>
         {/* L'EXEMPLE DE COURSE N'EXISTE QUE SUR GRAND ÉCRAN. Sur téléphone, il
@@ -524,8 +529,9 @@ export default function Accueil() {
         <div className="flex flex-col gap-2.5">
           <TitreSection id="t-tarifs">Des tarifs clairs, sans engagement</TitreSection>
           <p className="text-[0.9375rem] font-medium text-muted">
-            Une course offerte chaque jour, sans carte bancaire. Un Pass ouvre toutes les courses du jour, le temps d’une
-            journée, d’un mois ou d’une année.
+            <strong className="text-ink">Essai gratuit&nbsp;: 7 jours d’accès complet à l’inscription</strong>, comme avec
+            un Pass, sans carte bancaire. Ensuite, une course offerte chaque jour, ou un Pass pour toutes les courses, le
+            temps d’une journée, d’un mois ou d’une année.
           </p>
         </div>
         <div className="grid gap-3.5 pt-2 sm:grid-cols-2 lg:grid-cols-4">

@@ -64,6 +64,6 @@ describe('paiement', () => {
     expect(lignesRecapitulatif('an')[1]).toMatch(/rappel par e-mail/)
     expect(libellePaiement('mois')).toBe('Payer 12,99 € et démarrer')
     expect(libellePaiement('jour')).toMatch(/débloquer 24/)
-    expect(phraseBienvenue('gratuit')).toMatch(/dès 4,99/)
+    expect(phraseBienvenue('gratuit')).toMatch(/7 jours.*dès 4,99/)
   })
 })

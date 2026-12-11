@@ -1,5 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { courseOfferte, lireAcces, verrouillerLignes } from '@/lib/acces'
+import { courseOfferte, joursEssaiRestants, libelleStatut, lireAcces, verrouillerLignes } from '@/lib/acces'
+
+describe('l’essai de 7 jours (db/029)', () => {
+  const T = Date.parse('2026-12-11T12:00:00Z')
+  const essai = (complet: boolean, fin: string) => lireAcces({ complet, formule: 'gratuit', statut: 'essai', acces_jusqua: fin })
+
+  it('le statut essai est lu, pas remplacé par « aucun »', () => {
+    expect(essai(true, '2026-12-18T12:00:00Z').statut).toBe('essai')
+  })
+
+  it('les jours restants, arrondis au jour supérieur', () => {
+    expect(joursEssaiRestants(essai(true, '2026-12-18T12:00:00Z'), T)).toBe(7)
+    expect(joursEssaiRestants(essai(true, '2026-12-12T08:00:00Z'), T)).toBe(1)
+  })
+
+  it('rien une fois l’essai fini, ni hors essai', () => {
+    expect(joursEssaiRestants(essai(false, '2026-12-10T12:00:00Z'), T)).toBeNull()
+    expect(joursEssaiRestants(lireAcces({ complet: true, formule: 'mois', statut: 'actif', acces_jusqua: '2027-01-11T12:00:00Z' }), T)).toBeNull()
+  })
+
+  it('le libellé dit si l’essai court encore', () => {
+    expect(libelleStatut(essai(true, '2026-12-18T12:00:00Z'))).toBe('Essai gratuit')
+    expect(libelleStatut(essai(false, '2026-12-10T12:00:00Z'))).toBe('Essai terminé')
+  })
+})
 import type { Course, LignePrediction } from '@/types'
 
 const ligne = (o: Partial<LignePrediction>): LignePrediction =>

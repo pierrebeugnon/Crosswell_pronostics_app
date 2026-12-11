@@ -56,7 +56,7 @@ export default function ConditionsVente() {
       titre="Conditions générales de vente"
       intro={
         <p className="text-sm font-medium leading-relaxed text-muted">
-          En vigueur depuis le <strong className="text-ink">3 octobre 2026</strong>. Elles s’appliquent à toute
+          En vigueur depuis le <strong className="text-ink">11 décembre 2026</strong>. Elles s’appliquent à toute
           souscription postérieure à cette date. L’adhésion à un médiateur de la consommation est en cours&nbsp;:
           voir l’article&nbsp;13.
         </p>
@@ -133,9 +133,15 @@ export default function ConditionsVente() {
           points={[
             <>
               <strong>Gratuit</strong> — {PRIX.gratuit}, sans limite de durée. Elle donne accès, chaque jour, au
-              pronostic complet d’<strong>une course offerte</strong> — celle qui réunit le plus grand nombre de
-              chevaux déclarés —, au programme des courses du jour et du lendemain sans les probabilités, et à
+              pronostic complet d’<strong>une course offerte</strong>, choisie chaque matin par Crosswell dans une
+              réunion suivie par le PMU, au programme des courses du jour et du lendemain sans les probabilités, et à
               l’ensemble des courses déjà courues ainsi qu’aux taux de réussite publiés.
+            </>,
+            <>
+              <strong>Essai gratuit</strong> — à la création du compte, <strong>7&nbsp;jours d’accès complet</strong>,
+              identique à celui d’un Pass, sans paiement ni coordonnées bancaires. L’essai prend fin seul au bout de
+              7&nbsp;jours&nbsp;; le compte passe alors à la formule Gratuit, sans aucune reconduction ni facturation.
+              Un seul essai par compte.
             </>,
             <>
               <strong>Pass 1 jour</strong> — {PRIX.jour}, 24 heures, paiement unique, sans reconduction.
@@ -328,7 +334,7 @@ export default function ConditionsVente() {
           lieu de son domicile.
         </p>
         <p>
-          Entrée en vigueur&nbsp;: <strong>3 octobre 2026</strong>.
+          Entrée en vigueur&nbsp;: <strong>11 décembre 2026</strong>.
         </p>
       </SectionLegale>
     </PageLegale>

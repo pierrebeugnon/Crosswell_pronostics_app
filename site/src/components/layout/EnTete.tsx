@@ -77,7 +77,7 @@ export function EnTete() {
           href={URL_INSCRIPTION}
           className="hidden lg:flex h-11 px-5 rounded-full bg-accent text-accent-ink items-center text-sm font-bold hover:bg-accent-hover transition-colors"
         >
-          Essayer gratuitement
+          7 jours gratuits
         </a>
         <MenuMobile />
       </div>

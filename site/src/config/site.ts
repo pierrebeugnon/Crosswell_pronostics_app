@@ -138,7 +138,8 @@ export const FORMULES: readonly Formule[] = [
     periode: 'pour toujours',
     precision: 'Sans carte bancaire',
     points: [
-      '1 course offerte chaque jour, pronostic complet',
+      '7 jours d’accès complet à l’inscription',
+      'Puis 1 course offerte chaque jour, pronostic complet',
       'Le programme complet du jour',
       'Nos résultats, en toute transparence',
     ],

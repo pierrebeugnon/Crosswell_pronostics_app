@@ -251,15 +251,15 @@ export function MenuMobile() {
               className="menu-ligne mx-3 mt-5 flex flex-col gap-3 p-5 rounded-3xl bg-surface border border-line"
               style={{ animationDelay: `${70 + MENU_MOBILE.length * 45}ms` }}
             >
-              <span className="text-[1.0625rem] font-bold">Une course offerte chaque jour</span>
+              <span className="text-[1.0625rem] font-bold">7 jours d’accès complet offerts</span>
               <span className="text-[0.9375rem] font-medium leading-relaxed text-muted">
-                Sans carte bancaire. Un Pass ouvre toutes les autres, dès {passJour}.
+                Sans carte bancaire. Ensuite, une course offerte chaque jour, ou un Pass dès {passJour}.
               </span>
               <a
                 href={URL_INSCRIPTION}
                 className="h-[3.25rem] rounded-full bg-accent text-accent-ink flex items-center justify-center text-[0.9375rem] font-bold hover:bg-accent-hover transition-colors"
               >
-                Essayer gratuitement
+                Essayer 7 jours gratuitement
               </a>
               <a
                 href={URL_CONNEXION}

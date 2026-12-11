@@ -175,6 +175,24 @@ describe('decisionPassJour', () => {
     expect(d.ligne.acces_jusqua).toBe(new Date(T0 + 6 * 3_600_000 + JOUR_MS).toISOString())
   })
 
+  it('un Pass 1 jour acheté pendant l’essai s’ajoute aux jours d’essai qui restent', () => {
+    const finEssai = new Date(T0 + 3 * JOUR_MS).toISOString()
+    const d = decisionPassJour('u1', ligne({ statut: 'essai', acces_jusqua: finEssai }), 'cus_1', T0)
+    if (d.action !== 'ecrire') throw new Error('attendu : écriture')
+    expect(d.ligne).toMatchObject({ formule: 'jour', statut: 'actif' })
+    expect(d.ligne.acces_jusqua).toBe(new Date(T0 + 4 * JOUR_MS).toISOString())
+  })
+
+  it('un essai terminé ne prolonge rien : 24 h à partir de l’achat', () => {
+    const d = decisionPassJour('u1', ligne({ statut: 'essai', acces_jusqua: new Date(T0 - JOUR_MS).toISOString() }), 'cus_1', T0)
+    if (d.action !== 'ecrire') throw new Error('attendu : écriture')
+    expect(d.ligne.acces_jusqua).toBe(new Date(T0 + JOUR_MS).toISOString())
+  })
+
+  it('l’essai n’est pas un accès offert : aucune garde ne le protège d’un achat', () => {
+    expect(accesOffertSansEcheance(ligne({ statut: 'essai', acces_jusqua: new Date(T0 + JOUR_MS).toISOString() }))).toBe(false)
+  })
+
   it('ne prolonge pas un Pass déjà expiré', () => {
     const finPassee = new Date(T0 - 3_600_000).toISOString()
     const d = decisionPassJour('u1', ligne({ formule: 'jour', statut: 'expire', acces_jusqua: finPassee }), 'cus_1', T0)

@@ -22,7 +22,7 @@ export interface Formule {
 }
 
 export const FORMULES: readonly Formule[] = [
-  { cle: 'gratuit', nom: 'Gratuit', prix: '0 €', prixCentimes: 0, periode: 'pour toujours', description: '1 course offerte chaque jour' },
+  { cle: 'gratuit', nom: 'Gratuit', prix: '0 €', prixCentimes: 0, periode: 'pour toujours', description: '7 jours d’accès complet, puis 1 course offerte chaque jour' },
   { cle: 'jour', nom: 'Pass 1 jour', prix: '4,99 €', prixCentimes: 499, periode: '/ 24 h', description: '24 h d’accès complet · sans abonnement' },
   {
     cle: 'mois',

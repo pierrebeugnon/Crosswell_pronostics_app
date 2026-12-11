@@ -442,6 +442,12 @@ function echeance(a: Acces): string {
     return 'Nous n’avons pas pu lire votre abonnement. Votre accès reste ouvert ; rechargez la page dans un instant.'
   }
   if (a.statut === 'offert') return 'Accès ouvert par notre équipe.'
+  // L'ESSAI (db/029) : 7 jours d'accès complet à l'inscription, puis Gratuit.
+  if (a.statut === 'essai') {
+    return a.complet && fin
+      ? `Essai gratuit : toutes les courses jusqu’au ${dateEcheance(fin)}. Ensuite, 1 pronostic offert par jour, ou un Pass pour tout garder.`
+      : 'Votre essai de 7 jours est terminé : 1 pronostic offert par jour. Un Pass rouvre toutes les courses.'
+  }
   // PAS DE PÉRIODE DE GRÂCE : décision du fondateur du 20/09/2026, « si retard
   // de paiement, on coupe ». `db/007` ne rouvre pas l'accès sur `impaye`, et ce
   // texte doit le dire — il promettait auparavant de « garder l'accès » alors
@@ -476,7 +482,9 @@ function Abonnement() {
       ? 'Votre abonnement'
       : a.statut === 'offert'
         ? 'Accès complet'
-        : a.complet && f
+        : a.statut === 'essai' && a.complet
+          ? 'Essai gratuit'
+          : a.complet && f
           ? f.nom
           : 'Formule gratuite'
   const tonChip =
@@ -526,12 +534,14 @@ function Abonnement() {
         <p className="text-[0.8125rem] font-medium text-faint leading-relaxed max-w-md">
           {a.clientStripe
             ? 'Carte, factures, changement de formule et résiliation : tout se gère en ligne, sur la page sécurisée de Stripe.'
-            : a.complet
-              ? 'Changement de formule, facture, résiliation : un e-mail suffit.'
-              : 'Un Pass ouvre toutes les courses : pour un jour, un mois ou un an.'}
+            : a.statut === 'essai'
+              ? 'Pour tout garder après l’essai, un Pass ouvre toutes les courses : pour un jour, un mois ou un an.'
+              : a.complet
+                ? 'Changement de formule, facture, résiliation : un e-mail suffit.'
+                : 'Un Pass ouvre toutes les courses : pour un jour, un mois ou un an.'}
         </p>
         <div className="flex flex-wrap gap-2.5 shrink-0">
-          {!a.complet && (
+          {(!a.complet || a.statut === 'essai') && (
             <Link to={LIEN_PASS} className="btn-accent !h-11">
               Choisir un Pass
             </Link>
@@ -541,7 +551,8 @@ function Abonnement() {
               {enCours ? 'Ouverture…' : 'Gérer mon abonnement'}
             </button>
           ) : (
-            a.complet && (
+            a.complet &&
+            a.statut !== 'essai' && (
               <a href={mailto('Mon abonnement Crosswell')} className="btn-glass !h-11">
                 Gérer mon abonnement
               </a>

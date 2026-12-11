@@ -13,8 +13,8 @@ import { ProchaineCourse } from '@/components/accueil/ProchaineCourse'
 import { Opportunites } from '@/components/accueil/Opportunites'
 import { CoursesDuJour } from '@/components/accueil/CoursesDuJour'
 import { Demain } from '@/components/accueil/Demain'
-import { BandeauGratuit } from '@/components/acces/Verrou'
-import { courseOfferte } from '@/lib/acces'
+import { BandeauEssai, BandeauGratuit } from '@/components/acces/Verrou'
+import { courseOfferte, joursEssaiRestants } from '@/lib/acces'
 import { useAcces } from '@/auth/AccesContext'
 
 function Squelette() {
@@ -64,8 +64,9 @@ function SansCourse() {
 export default function Aujourdhui() {
   const { reunions, pret, erreur, rafraichir } = useDonnees()
   const { prenom } = useAuth()
-  const { complet } = useAcces()
+  const { complet, acces } = useAcces()
   const maintenant = useHeureParis()
+  const joursEssai = acces ? joursEssaiRestants(acces) : null
 
   const aujourdhui = maintenant.jour
   const demain = decalerJour(aujourdhui, 1)
@@ -95,6 +96,7 @@ export default function Aujourdhui() {
       </header>
 
       {!complet && <BandeauGratuit offerte={courseOfferte(duJour)} />}
+      {joursEssai != null && <BandeauEssai joursRestants={joursEssai} />}
 
       {erreur ? (
         <Erreur message={erreur} onReessayer={rafraichir} />

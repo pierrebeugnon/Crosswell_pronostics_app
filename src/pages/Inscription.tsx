@@ -4,6 +4,7 @@ import { Check, Lock, MailCheck } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
 import { useAcces } from '@/auth/AccesContext'
 import { Logo } from '@/components/brand/Logo'
+import { EncartEssai } from '@/components/acces/Verrou'
 import { EncartMajeurs } from '@/components/layout/EncartMajeurs'
 import { Champ } from '@/components/ui/Champ'
 import { Chargement } from '@/components/ui/Chargement'
@@ -179,6 +180,7 @@ function EtapeCompte({ onCree }: { onCree: (email: string, confirmationRequise: 
   return (
     <form onSubmit={soumettre} noValidate className="w-full max-w-[35rem] flex flex-col gap-5 animate-fade-up">
       <Titre titre="Créer votre compte" sous="Gratuit, sans carte bancaire. Vous choisirez votre formule ensuite." />
+      <EncartEssai />
       {DEMO && (
         <p role="note" className="rounded-xl bg-loss/10 border border-loss/40 text-loss text-[0.8125rem] font-semibold px-4 py-3 leading-relaxed">
           Mode démonstration : aucun compte n’est créé, et le paiement sera simulé.
@@ -274,8 +276,9 @@ function EtapeFormule({ choisie, onChoisir, onContinuer }: { choisie: CleFormule
     <div className="w-full max-w-[45rem] flex flex-col gap-5 animate-fade-up">
       <Titre
         titre="Choisissez votre formule"
-        sous="Une course offerte chaque jour, ou un Pass pour tout débloquer. Les Pass mensuel et annuel sont sans engagement."
+        sous="Vos 7 premiers jours sont offerts : commencez gratuitement, toutes les courses sont ouvertes. Prenez un Pass quand vous voulez ; les Pass mensuel et annuel sont sans engagement."
       />
+      <EncartEssai />
       <fieldset className="flex flex-col gap-3">
         <legend className="sr-only">Formule</legend>
         {FORMULES.map((f) => {
@@ -316,7 +319,7 @@ function EtapeFormule({ choisie, onChoisir, onContinuer }: { choisie: CleFormule
         })}
       </fieldset>
       <button type="button" onClick={onContinuer} className="btn-accent !h-[3.25rem] !text-[0.9375rem] w-full">
-        {choisie === 'gratuit' ? 'Continuer gratuitement' : 'Continuer vers le paiement'}
+        {choisie === 'gratuit' ? 'Commencer mes 7 jours gratuits' : 'Continuer vers le paiement'}
       </button>
     </div>
   )

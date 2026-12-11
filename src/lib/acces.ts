@@ -17,12 +17,28 @@ import type { Course, LignePrediction } from '@/types'
 export type StatutAbonnement =
   | 'aucun'
   | 'offert'
+  /**
+   * L'essai de 7 jours (`db/029`) : accès complet jusqu'à `accesJusqua`, puis
+   * retour à la formule Gratuit. Le statut reste `essai` une fois l'échéance
+   * passée : `complet` (calculé par la base) dit si l'essai court encore.
+   */
+  | 'essai'
   | 'actif'
   | 'resiliation_programmee'
   | 'impaye'
   | 'expire'
   | 'inconnu'
-const STATUTS: readonly StatutAbonnement[] = ['aucun', 'offert', 'actif', 'resiliation_programmee', 'impaye', 'expire']
+const STATUTS: readonly StatutAbonnement[] = ['aucun', 'offert', 'essai', 'actif', 'resiliation_programmee', 'impaye', 'expire']
+
+/**
+ * Les jours d'essai qui restent, arrondis au jour supérieur (« encore 1 jour »
+ * jusqu'à la dernière minute). Null hors essai en cours.
+ */
+export function joursEssaiRestants(a: Acces, maintenantMs: number = Date.now()): number | null {
+  if (a.statut !== 'essai' || !a.complet || !a.accesJusqua) return null
+  const reste = new Date(a.accesJusqua).getTime() - maintenantMs
+  return reste > 0 ? Math.ceil(reste / 86_400_000) : null
+}
 
 export interface Acces {
   /** Pass valide ou accès offert : tout est ouvert. */
@@ -145,6 +161,8 @@ export function libelleStatut(a: Acces): string {
   switch (a.statut) {
     case 'offert':
       return 'Accès offert'
+    case 'essai':
+      return a.complet ? 'Essai gratuit' : 'Essai terminé'
     case 'actif':
       return 'Actif'
     case 'resiliation_programmee':

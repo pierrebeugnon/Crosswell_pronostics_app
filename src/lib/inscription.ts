@@ -100,7 +100,9 @@ export function libellePaiement(cle: Pass): string {
 
 /** La phrase de bienvenue, selon la formule choisie. */
 export function phraseBienvenue(cle: CleFormule): string {
-  if (cle === 'gratuit') return `Votre course offerte du jour vous attend. Un Pass débloque toutes les autres, dès ${PASS_MOINS_CHER.prix}.`
+  // L'essai de 7 jours (db/029) court déjà : le compte a tout, dès maintenant.
+  if (cle === 'gratuit')
+    return `Vos 7 jours d’accès complet commencent : toutes les courses sont ouvertes. Ensuite, une course offerte chaque jour, ou un Pass dès ${PASS_MOINS_CHER.prix}.`
   const f = formule(cle)
   return cle === 'jour'
     ? `Votre ${f.nom} s’active dès que Stripe confirme le paiement, pour vingt-quatre heures. Toutes les courses sont débloquées.`

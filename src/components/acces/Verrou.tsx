@@ -52,6 +52,49 @@ export function BandeauGratuit({ className = '', offerte = null }: { className?:
   )
 }
 
+/**
+ * Le bandeau de l'essai de 7 jours (`db/029`) : tout est ouvert, et il dit
+ * jusqu'à quand. Le dernier jour, il le dit plus fort.
+ */
+export function BandeauEssai({ joursRestants, className = '' }: { joursRestants: number; className?: string }) {
+  const dernier = joursRestants <= 1
+  return (
+    <div className={`flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-accent/[0.08] border border-accent/35 ${className}`}>
+      <span className="flex flex-col gap-0.5 min-w-0">
+        <span className="text-[0.8125rem] font-extrabold">Essai gratuit · toutes les courses ouvertes</span>
+        <span className="text-xs font-medium text-muted">
+          {dernier
+            ? 'Dernier jour d’essai : ensuite, 1 prono offert par jour.'
+            : `Encore ${joursRestants} jours d’accès complet, sans carte bancaire.`}
+        </span>
+      </span>
+      <Link to={LIEN_PASS} className="shrink-0 h-10 px-3.5 rounded-full bg-accent text-accent-ink flex items-center text-[0.8125rem] font-bold hover:bg-accent-hover">
+        {dernier ? 'Garder l’accès' : 'Voir les Pass'}
+      </Link>
+    </div>
+  )
+}
+
+/**
+ * L'ANNONCE DE L'ESSAI à l'inscription (demande du fondateur du 11/12/2026) :
+ * 7 jours d'accès complet, offerts à la création du compte (`db/029`).
+ */
+export function EncartEssai({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-start gap-3 px-4 py-3.5 rounded-xl bg-accent/[0.08] border border-accent/35 ${className}`}>
+      <span className="text-xl leading-none" aria-hidden>
+        🎁
+      </span>
+      <span className="flex flex-col gap-0.5 min-w-0">
+        <span className="text-[0.875rem] font-extrabold">7 jours d’accès complet offerts</span>
+        <span className="text-[0.8125rem] font-medium leading-normal text-muted">
+          Toutes les courses, tous les partants, comme avec un Pass. Sans carte bancaire, rien ne se renouvelle.
+        </span>
+      </span>
+    </div>
+  )
+}
+
 /** « Avec un Pass », à la place du favori sur une course verrouillée. */
 export function AvecUnPass({ className = '' }: { className?: string }) {
   return (
