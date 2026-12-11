@@ -25,6 +25,7 @@ export {
   decisionPassJour,
   decisionRemboursement,
   formuleFacturee,
+  offreEssaiApplicable,
   statutDe,
   texteConsentement,
 } from './regles.ts'

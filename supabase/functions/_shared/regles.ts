@@ -83,6 +83,22 @@ export function statutDe(statutStripe: string, resiliationEnFinDePeriode: boolea
 }
 
 /**
+ * L'OFFRE DE FIN D'ESSAI (db/030, décision du fondateur du 11/12/2026) : le
+ * Pass mensuel à 4,99 € le premier mois, pendant l'essai et jusqu'à 48 h après
+ * sa fin. La remise (un coupon Stripe « une fois », secret STRIPE_COUPON_ESSAI)
+ * s'applique seule à la caisse : le client n'a aucun code à saisir. Le compte
+ * doit être en `essai` : un ancien abonné, ou un compte qui a déjà payé, n'y a
+ * pas droit.
+ */
+export const DUREE_OFFRE_ESSAI_MS = 48 * 3_600_000
+
+export function offreEssaiApplicable(a: LigneAbonnement | null, formule: string, maintenantMs: number): boolean {
+  if (formule !== 'mois' || !a || a.statut !== 'essai' || !a.acces_jusqua) return false
+  const fin = new Date(a.acces_jusqua).getTime()
+  return Number.isFinite(fin) && maintenantMs < fin + DUREE_OFFRE_ESSAI_MS
+}
+
+/**
  * Un accès ouvert à la main : `offert`, sans échéance.
  *
  * ATTENTION À LA PORTÉE : `db/007` a posé ce statut sur TOUS les comptes qui

@@ -20,6 +20,7 @@ import {
   enTetesCors,
   json,
   lireAbonnement,
+  offreEssaiApplicable,
   prixStripe,
   stripe,
   texteConsentement,
@@ -28,6 +29,26 @@ import {
   verifierTva,
   type Pass,
 } from '../_shared/commun.ts'
+
+/**
+ * Le coupon de l'offre de fin d'essai (db/030) : « 8 € de remise, une fois »
+ * sur le Pass mensuel, créé à la main dans Stripe. Vérifié une fois par
+ * instance ; un échec de lecture n'est pas retenu, on retentera au prochain appel.
+ */
+const COUPON_ESSAI = Deno.env.get('STRIPE_COUPON_ESSAI') ?? ''
+let couponVerifie: Promise<boolean> | null = null
+function couponEssaiUtilisable(): Promise<boolean> {
+  if (!COUPON_ESSAI) return Promise.resolve(false)
+  couponVerifie ??= stripe.coupons
+    .retrieve(COUPON_ESSAI)
+    .then((c) => c.valid === true)
+    .catch((e) => {
+      console.error('paiement-session : coupon de fin d’essai illisible', e)
+      couponVerifie = null
+      return false
+    })
+  return couponVerifie
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: enTetesCors(req) })
@@ -132,7 +153,11 @@ Deno.serve(async (req) => {
           ...(formule === 'jour' ? { customer_creation: 'always' as const } : {}),
         }
 
-    const metadata = { user_id: moi.id, formule }
+    // L'OFFRE DE FIN D'ESSAI (db/030) : la remise s'applique seule, si le compte
+    // y a droit et si le coupon existe bien chez Stripe. Coupon absent ou
+    // invalide : le client paie le prix normal, la caisse ne casse pas.
+    const remise = offreEssaiApplicable(abonnement, formule, Date.now()) && (await couponEssaiUtilisable())
+    const metadata = { user_id: moi.id, formule, ...(remise ? { offre: 'fin_essai' } : {}) }
     const retour = `${corps.retour}${corps.retour.includes('?') ? '&' : '?'}session_id={CHECKOUT_SESSION_ID}`
     // FENÊTRE D'IDEMPOTENCE DE CINQ MINUTES. Deux onglets ouverts sur la page de
     // paiement créaient deux sessions, donc deux abonnements à 12,99 €, dont un
@@ -146,6 +171,7 @@ Deno.serve(async (req) => {
         ...acheteur,
         client_reference_id: moi.id,
         line_items: [{ price: prixStripe(formule), quantity: 1 }],
+        ...(remise ? { discounts: [{ coupon: COUPON_ESSAI }] } : {}),
         success_url: retour,
         cancel_url: corps.annulation,
         locale: 'fr',
