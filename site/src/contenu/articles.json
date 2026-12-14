@@ -1,5 +1,30 @@
 [
   {
+    "slug": "arrivee-predite-pronostic-hippique",
+    "rubrique": "Produit",
+    "titre": "L’arrivée prédite : l’ordre le plus probable de chaque course, chaque matin",
+    "chapo": "Nos cinq premiers, dans l’ordre, avec les chances de victoire de chacun : sur Crosswell, chaque course de galop du jour a son arrivée prédite, publiée le matin et jamais retouchée. Lisible en une seconde, sur ordinateur comme sur téléphone.",
+    "date": "2026-12-14",
+    "minutes": 4,
+    "couverture": {
+      "fichier": "/media/arrivee-predite-couverture.jpg",
+      "cadrage": "50% 30%",
+      "credit": "Mathew Schwartz / Unsplash",
+      "alt": "Un peloton d’une dizaine de chevaux de course lancés de face sur une piste en sable, jockeys en casaques et toques de toutes les couleurs, devant une lice blanche et des arbres."
+    },
+    "seo": {
+      "titre": "Pronostic hippique : l’arrivée prédite de chaque course",
+      "description": "Nos cinq premiers dans l’ordre, avec leurs chances de victoire : l’arrivée prédite de chaque course de galop, publiée le matin, jamais retouchée."
+    },
+    "sections": [
+      { "id": "cinq-premiers", "titre": "Nos cinq premiers, dans l’ordre" },
+      { "id": "sur-telephone", "titre": "Sur téléphone, le premier en grand" },
+      { "id": "derriere-les-cinq", "titre": "Un clic, et le cheval s’ouvre" },
+      { "id": "publiee-le-matin", "titre": "Publiée le matin, jamais retouchée" },
+      { "id": "toutes-les-courses", "titre": "Pour toutes les courses du jour" }
+    ]
+  },
+  {
     "slug": "niveau-confiance-pronostic-hippique",
     "rubrique": "Produit",
     "titre": "Le niveau de confiance : savoir, avant le départ, si notre favori se détache",

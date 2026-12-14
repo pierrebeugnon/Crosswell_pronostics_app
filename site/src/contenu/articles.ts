@@ -6,6 +6,7 @@ import ComprendreCrosswell from '@/contenu/articles/comprendre-crosswell'
 import CourseOfferte from '@/contenu/articles/course-offerte'
 import ComparateurChevaux from '@/contenu/articles/comparateur-chevaux'
 import NiveauConfiance from '@/contenu/articles/niveau-confiance'
+import ArriveePredite from '@/contenu/articles/arrivee-predite'
 import ProbabiliteVictoireCheval from '@/contenu/articles/probabilite-victoire-cheval'
 import VerifierTauxReussite from '@/contenu/articles/verifier-taux-reussite'
 
@@ -100,6 +101,7 @@ const CORPS: Record<string, ComponentType> = {
   'pronostic-hippique-gratuit-course-offerte': CourseOfferte,
   'comparateur-chevaux-courses-hippiques': ComparateurChevaux,
   'niveau-confiance-pronostic-hippique': NiveauConfiance,
+  'arrivee-predite-pronostic-hippique': ArriveePredite,
   'probabilite-victoire-cheval-analyser-course-hippique': ProbabiliteVictoireCheval,
   'verifier-taux-reussite-pronostic-hippique': VerifierTauxReussite,
 }

@@ -57,7 +57,8 @@ export default function ComprendreCrosswell() {
       <H3>L’arrivée prédite</H3>
       <P>
         Pour chaque course, l’ordre d’arrivée que notre modèle juge le plus probable. En un regard, vous savez qui il
-        attend devant, et dans quel ordre.
+        attend devant, et dans quel ordre.{' '}
+        <Link to="/blog/arrivee-predite-pronostic-hippique">L’arrivée prédite en images</Link>.
       </P>
 
       <H3>Les chances de victoire et de place de chaque partant</H3>
