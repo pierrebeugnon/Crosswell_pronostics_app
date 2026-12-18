@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { BarreEssaiMobile } from '@/components/accueil/BarreEssaiMobile'
 import { ExempleCourse } from '@/components/accueil/ExempleCourse'
 import { Accordeon, type Question } from '@/components/ui/Accordeon'
 import { Fictif } from '@/components/ui/Fictif'
@@ -99,23 +100,23 @@ const PICTOS = {
 const ATOUTS: { picto: keyof typeof PICTOS; titre: string; texte: string }[] = [
   {
     picto: 'arrivee',
-    titre: 'L’arrivée prédite, course par course',
-    texte: 'Pour chaque course de galop du jour, l’ordre d’arrivée que notre modèle juge le plus probable.',
+    titre: 'Notre arrivée, course par course',
+    texte: 'Pour chaque course de galop du jour, l’arrivée que nous voyons la plus probable, du favori au dernier partant.',
   },
   {
     picto: 'pourcentage',
-    titre: 'Un pourcentage sur chaque partant',
-    texte: 'Victoire et place chiffrées pour chacun, et un niveau de confiance sur la course entière. Vous voyez qui notre modèle attend devant, et de combien.',
+    titre: 'Les chances de chaque partant',
+    texte: 'Le favori qui se détache, l’outsider à surveiller, la course qui reste ouverte : vous le voyez d’un coup d’œil, avant le départ.',
   },
   {
     picto: 'marche',
-    titre: 'La cote en face de nos chiffres',
-    texte: 'Sur les réunions cotées, la cote de clôture de chaque partant à côté de nos pourcentages, et un marqueur sur ceux que notre modèle voit plus haut que le marché.',
+    titre: 'La cote finale à côté de nos chiffres',
+    texte: 'Sur les réunions PMU, la cote finale de chaque partant à côté de nos pronos.',
   },
   {
     picto: 'fiches',
     titre: 'Le dossier de chaque partant',
-    texte: 'La fiche du cheval, celle de son jockey, celle de son entraîneur, et un comparateur pour poser deux ou trois partants côte à côte.',
+    texte: 'La fiche du cheval, de son jockey et de son entraîneur, et un comparateur pour mettre deux ou trois partants face à face.',
   },
 ]
 
@@ -311,14 +312,18 @@ export default function Accueil() {
             Toutes les courses de galop du jour
           </span>
           <h1 className="text-[2.125rem] lg:text-[3.3125rem] font-extrabold tracking-[-0.035em] leading-[1.02] [text-wrap:balance]">
-            Pronostics hippiques&nbsp;: chaque matin, l’arrivée la plus probable.
+            Pronostics hippiques&nbsp;: les pronos de toutes les courses de galop, chaque matin.
           </h1>
+          {/* LA LANGUE DES TURFISTES (fondateur, 18/12/2026) : plus de « pourcentage
+              de place » ni de « niveau de confiance » ici. « Pronostics hippiques »
+              reste en tête du titre : c'est la requête qui amène Google. */}
           <p className="max-w-[33.75rem] text-[0.9375rem] lg:text-[1.125rem] font-medium leading-relaxed text-muted">
-            Notre modèle chiffre les chances de chaque partant&nbsp;: pourcentage de victoire, pourcentage de place,
-            niveau de confiance par course. Il ne lit ni les cotes, ni la presse. Vous lisez des nombres, pas des impressions.
+            Favori, outsiders, chances de chaque partant&nbsp;: tout est chiffré avant le départ. Et tous nos résultats
+            sont publics, les bons jours comme les mauvais.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
+              id="essai-heros"
               href={URL_INSCRIPTION}
               className="h-[3.375rem] px-7 rounded-full bg-accent text-accent-ink flex items-center justify-center text-[0.9375rem] font-bold hover:bg-accent-hover transition-colors"
             >
@@ -332,8 +337,7 @@ export default function Accueil() {
             </Link>
           </div>
           <span className="text-[0.8125rem] font-medium text-faint">
-            7 jours d’accès complet offerts · sans carte bancaire · puis un pronostic offert chaque jour · accès à partir de{' '}
-            {AVERTISSEMENT.ageMinimum}&nbsp;ans
+            Sans carte bancaire · rien ne se renouvelle · accès à partir de {AVERTISSEMENT.ageMinimum}&nbsp;ans
           </span>
         </div>
         {/* L'EXEMPLE DE COURSE N'EXISTE QUE SUR GRAND ÉCRAN. Sur téléphone, il
@@ -561,6 +565,7 @@ export default function Accueil() {
         <TitreSection id="t-faq">Questions fréquentes</TitreSection>
         <Accordeon questions={QUESTIONS} />
       </section>
+      <BarreEssaiMobile cible="essai-heros" />
     </div>
   )
 }
