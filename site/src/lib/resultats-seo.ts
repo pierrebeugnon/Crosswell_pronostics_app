@@ -11,6 +11,7 @@ import {
   cheminCourse,
   cheminJournee,
   favoriDe,
+  repereCourse,
   slug,
   type CoursePublique,
   type JourneePublique,
@@ -244,12 +245,17 @@ function teteCourse(origine: string, jour: string, course: CoursePublique): Tete
       ? 'Arrivée relevée partant par partant.'
       : 'Départ à venir.'
 
-  const base = `${nom} à ${lieu}, le ${jourLong(jour)}, ${course.partants} partants. ${detail}`
+  // LE REPÈRE « R3C8 » EN TÊTE : c'est ainsi que beaucoup cherchent une course
+  // (« r3c8 aujourd'hui », « arrivée r4c9 » — 79 requêtes en 90 jours dans la
+  // Search Console au 20/12/2026). Sans numéro de réunion, « C8 » seul.
+  const repere = repereCourse(course)
+  const base = `${repere} — ${nom} à ${lieu}, le ${jourLong(jour)}, ${course.partants} partants. ${detail}`
   const annonce = favori?.nom ? ` ${phrase(`Notre favori annoncé le matin même : ${favori.nom}`)}` : ''
   // La queue est AJOUTÉE OU OMISE, jamais tronquée : une description coupée sur
   // « notre favori :… » promet un nom qu'elle n'affiche pas.
   const description = base.length + annonce.length <= MAX_DESCRIPTION ? base + annonce : base
 
+  // LE REPÈRE RESTE AUSSI, dans toutes les variantes : c'est le mot tapé.
   // LA DATE RESTE, ANNÉE COMPRISE : un même prix revient chaque année, et sans
   // elle deux pages porteraient le même titre. Tombent d'abord le lieu, que le H1
   // garde, puis le libellé ; le nom n'est coupé qu'en dernier recours.
@@ -262,10 +268,10 @@ function teteCourse(origine: string, jour: string, course: CoursePublique): Tete
   return {
     titre: leMieuxQuiTient(
       [
-        `${libelle} ${nom} — ${lieu}, ${date}`,
-        `${libelle} ${nom}, ${date}`,
-        `${nom}, ${date}`,
-        `${raccourcir(nom, MAX_TITRE - date.length - 2)}, ${date}`,
+        `${libelle} ${repere} ${nom} — ${lieu}, ${date}`,
+        `${libelle} ${repere} ${nom}, ${date}`,
+        `${repere} ${nom}, ${date}`,
+        `${repere} ${raccourcir(nom, MAX_TITRE - date.length - repere.length - 3)}, ${date}`,
       ],
       MAX_TITRE,
     ),
