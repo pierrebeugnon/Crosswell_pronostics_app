@@ -65,7 +65,8 @@ export default function ComprendreCrosswell() {
       <P>
         Chaque cheval reçoit deux pourcentages&nbsp;: ses chances de gagner et ses chances de finir dans les trois
         premiers. Tout le peloton est chiffré, pas seulement les premiers noms, et les chances de victoire d’une course
-        totalisent 100&nbsp;%. Une course ouverte et une course dominée se reconnaissent immédiatement.
+        totalisent 100&nbsp;%. Une course ouverte et une course dominée se reconnaissent immédiatement.{' '}
+        <Link to="/blog/chances-victoire-place-pronostic-hippique">Les chances de chaque partant en images</Link>.
       </P>
 
       <H3>Le niveau de confiance</H3>

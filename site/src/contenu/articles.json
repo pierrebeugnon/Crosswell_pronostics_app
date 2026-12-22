@@ -1,5 +1,31 @@
 [
   {
+    "slug": "chances-victoire-place-pronostic-hippique",
+    "rubrique": "Produit",
+    "titre": "Chances de victoire et de place : chaque partant chiffré, du favori au dernier",
+    "chapo": "Sur Crosswell, chaque cheval de chaque course de galop a deux pourcentages : ses chances de gagner, et celles de finir dans les trois premiers. Tous les partants, rangés et chiffrés, lisibles d’un regard.",
+    "date": "2026-12-22",
+    "minutes": 4,
+    "couverture": {
+      "fichier": "/media/chances-couverture.jpg",
+      "cadrage": "50% 55%",
+      "credit": "Jeff Griffith / Unsplash",
+      "alt": "Un peloton de chevaux de course étiré dans un tournant sur une piste en sable, jockeys en casaques de couleur, devant une lice blanche et une rangée d’arbres."
+    },
+    "seo": {
+      "titre": "Pronostic hippique : chances de victoire et de place",
+      "description": "Chaque partant de chaque course de galop a ses chances chiffrées : victoire et place, du favori au dernier, publiées le matin même sur Crosswell."
+    },
+    "sections": [
+      { "id": "tous-les-partants", "titre": "Tous les partants, deux chiffres chacun" },
+      { "id": "victoire-ou-place", "titre": "Gagner ou finir dans les trois : deux questions différentes" },
+      { "id": "personne-oublie", "titre": "Personne n’est oublié" },
+      { "id": "sur-la-fiche", "titre": "Sur la fiche du cheval" },
+      { "id": "matin-et-soir", "titre": "Publiés le matin, confrontés le soir" },
+      { "id": "toutes-les-courses", "titre": "Pour toutes les courses du jour" }
+    ]
+  },
+  {
     "slug": "arrivee-predite-pronostic-hippique",
     "rubrique": "Produit",
     "titre": "L’arrivée prédite : l’ordre le plus probable de chaque course, chaque matin",
