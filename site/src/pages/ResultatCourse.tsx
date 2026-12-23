@@ -178,8 +178,8 @@ function TousLesPartants({ course }: { course: CoursePublique }) {
       <p className="text-xs font-medium leading-relaxed text-faint">
         «&nbsp;Préd.&nbsp;» est le rang que nous avions publié le matin même.{' '}
         {avecCote && 'Les cotes sont des cotes de clôture, relevées après la course : notre modèle ne les lit pas. '}
-        {LIBELLE_ECART} signale que notre probabilité dépasse d’au moins {pourcent(MARGE_ECART)} celle qu’implique la
-        cote, marge de l’opérateur retirée. Un pourcentage décrit une fréquence attendue, pas l’issue d’une course.
+        {LIBELLE_ECART} signale que notre probabilité dépasse d’au moins {Math.round(MARGE_ECART * 100)}&nbsp;points
+        celle qu’implique la cote, marge de l’opérateur retirée. Un pourcentage décrit une fréquence attendue, pas l’issue d’une course.
       </p>
     </div>
   )

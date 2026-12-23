@@ -167,8 +167,21 @@ export const DATE_CHANGEMENT_MODELE = '2026-11-09'
 
 /**
  * Écart minimal entre notre probabilité et celle du marché pour qu'un partant
- * soit signalé comme « value ». 10 % de marge : en deçà, l'écart tient au bruit
- * d'estimation plus qu'à un désaccord réel avec le marché.
+ * soit marqué « Écart + » : 10 POINTS de probabilité (0,25 contre 0,15), et
+ * non plus 10 % en relatif.
+ *
+ * EN POINTS DEPUIS LE 23/12/2026. La règle relative (p > 1,1 × marché)
+ * marquait 45 % des partants, dans 99 % des courses : des outsiders à 27 de
+ * cote en moyenne, qui gagnaient 6,0 % du temps quand nous annoncions 10,0 %
+ * et le marché 6,6 % (836 courses cotées de TS.remplace, du 31/10 au 22/12).
+ * Un point d'écart sur un cheval à 5 % suffisait. En points, le marqueur
+ * tombe à 2 % des partants, une course sur cinq, des chevaux à 8 de cote en
+ * moyenne : il redevient un signalement.
+ *
+ * CE QU'IL NE DIT TOUJOURS PAS : que nous avons raison. Les chevaux marqués à
+ * 10 points gagnent 18,9 % du temps, pour 30,5 % annoncés par nous et 16,5 %
+ * par le marché. C'est un désaccord, pas un avantage (187 chevaux, trop peu
+ * pour conclure dans un sens). Doit rester égal à `MARGE_ECART` du site.
  */
 export const MARGE_VALUE = 0.1
 

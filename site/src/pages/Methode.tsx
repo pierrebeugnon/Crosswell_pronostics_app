@@ -24,7 +24,8 @@ import { useTitre } from '@/lib/useTitre'
  * Écarts à la maquette (design/INTEGRATION.md, lot 7) :
  * - le modèle ne lit PAS les cotes (la maquette les range parmi ses entrées),
  *   ni le terrain, la corde ou le poids : la liste est celle de nos entrées ;
- * - « Value » devient « Écart + », au seuil de l'application (10 %, pas 25 %),
+ * - « Value » devient « Écart + », au seuil de l'application (10 points de
+ *   probabilité depuis le 23/12/2026, pas 25 % en relatif),
  *   et la cote relevée est celle de clôture : l'écart se lit après la course ;
  * - les pourcentages ne sont PAS recalculés avant la course ;
  * - aucun vocabulaire du pari (positionnement strict, confirmé le 18/09/2026) ;
@@ -108,14 +109,15 @@ function Calculateur() {
   const [cote, setCote] = useState(8)
   const [modele, setModele] = useState(18)
   const implicite = 100 / cote
-  const ecart = modele > implicite * (1 + MARGE_ECART)
+  // En POINTS de probabilité, comme le marqueur (voir MARGE_ECART).
+  const ecart = modele - implicite >= MARGE_ECART * 100 - 1e-9
   const fmt = (v: number) => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '')
   const marge = Math.round(MARGE_ECART * 100)
   const verdict = ecart
-    ? `Le modèle donne ${modele} %, plus que les ${fmt(implicite)} % de la cote, au-delà de la marge de ${marge} %.`
+    ? `Le modèle donne ${modele} %, soit au moins ${marge} points de plus que les ${fmt(implicite)} % de la cote.`
     : modele <= implicite
       ? `Pas d’écart : le modèle (${modele} %) ne voit pas le cheval plus haut que la cote (${fmt(implicite)} %).`
-      : `Pas d’écart : le modèle (${modele} %) dépasse la cote (${fmt(implicite)} %), mais de moins de ${marge} %.`
+      : `Pas d’écart : le modèle (${modele} %) dépasse la cote (${fmt(implicite)} %), mais de moins de ${marge} points.`
   const barre = (v: number, accent: boolean) => (
     <span className="block h-2.5 rounded-full bg-track overflow-hidden">
       <span className={`block h-full rounded-full ${accent ? 'bg-accent' : 'bg-faint'}`} style={{ width: `${Math.min(100, v * 2)}%` }} />
@@ -396,9 +398,9 @@ export default function Methode() {
           <Section id="ecart" titre="Quand notre lecture s’écarte du marché">
             <Paragraphe>
               Un partant est marqué <span className="chip-accent align-middle">{LIBELLE_ECART}</span> quand ses chances
-              selon le modèle dépassent d’au moins {Math.round(MARGE_ECART * 100)}&nbsp;% celles qu’implique sa cote (en
-              relatif&nbsp;: 23&nbsp;% contre 20&nbsp;%, par exemple). C’est le repère qui montre où notre lecture et
-              celle du marché divergent.
+              selon le modèle dépassent d’au moins {Math.round(MARGE_ECART * 100)}&nbsp;points celles qu’implique sa
+              cote (25&nbsp;% contre 15&nbsp;%, par exemple). C’est le repère qui montre où notre lecture et celle du
+              marché divergent nettement.
             </Paragraphe>
             <Paragraphe>
               L’écart compare deux estimations, la nôtre et celle du marché&nbsp;: il ne change pas les chances du

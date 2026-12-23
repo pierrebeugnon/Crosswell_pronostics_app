@@ -82,7 +82,9 @@ export const NOTE_NON_PARTANTS =
 
 /**
  * L'ÉCART AU MARCHÉ. Un partant est marqué quand notre probabilité de victoire
- * dépasse d'au moins `MARGE_ECART` (en relatif) celle qu'implique sa cote. Le
+ * dépasse d'au moins `MARGE_ECART` celle qu'implique sa cote, en POINTS de
+ * probabilité depuis le 23/12/2026 (0,25 contre 0,15 ; mesure et raison dans
+ * `MARGE_VALUE` de `src/config/app.ts`). Le
  * libellé est celui de l'application : « Value », mot des maquettes, est banni
  * (voir `AVERTISSEMENT`). Doivent rester égaux à `MARGE_VALUE` et
  * `LIBELLE_ECART` de `src/config/app.ts`.

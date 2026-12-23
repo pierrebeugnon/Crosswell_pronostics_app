@@ -73,7 +73,9 @@ function versPartant(l: LignePrediction, marche: Map<number, number>): Partant {
     cote: l.cote == null ? null : Number(l.cote),
     pMarche,
     ecartMarche: ecart,
-    value: pWin != null && pMarche != null && pWin > pMarche + MARGE_VALUE * pMarche,
+    // En POINTS de probabilité (voir MARGE_VALUE). Le 1e-9 : 0,30 − 0,20 vaut
+    // 0,0999… en virgule flottante, et un écart d'exactement 10 points compte.
+    value: pWin != null && pMarche != null && pWin - pMarche >= MARGE_VALUE - 1e-9,
     arrivee: l.actual_place,
     rapportGagnant: l.rapport_gagnant == null ? null : Number(l.rapport_gagnant),
     rapportPlace: l.rapport_place == null ? null : Number(l.rapport_place),

@@ -317,7 +317,7 @@ misez que… », page Jeu responsable) : **rien de cela n'est repris**.
   Quinté+ du 28/10 était le Prix Santo Pietro, une course de haies à Auteuil, absente de
   cette table.
 - **« Value » → « Écart + »** (`LIBELLE_ECART`), le marqueur de l'app : notre probabilité de
-  victoire dépasse d'au moins `MARGE_ECART` (10 %, en relatif) celle qu'implique la cote,
+  victoire dépasse d'au moins `MARGE_ECART` (10 points de probabilité, depuis le 23/12/2026) celle qu'implique la cote,
   marge de l'opérateur retirée. Les cotes de l'app sont **de clôture, relevées après la
   course** : l'écart se lit après coup, sur les réunions cotées. Ne jamais écrire « cote en
   direct » ni « évolution de la cote » (celle de l'app est simulée, en développement

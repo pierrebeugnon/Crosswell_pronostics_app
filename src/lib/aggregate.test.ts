@@ -170,6 +170,27 @@ describe('construireCourses — le marché, sur les seuls partants', () => {
     expect(c.cotee).toBe(true)
   })
 
+  it('« Écart + » : au moins 10 points de probabilité au-dessus du marché, pas 10 % en relatif', () => {
+    // Marché : cotes 2, 4, 4 → 50 %, 25 %, 25 %.
+    const marques = (pWin: number[]) =>
+      numeros(
+        uneCourse([
+          ligne(1, { pred_rank: 1, cote: 2, p_win: pWin[0] }),
+          ligne(2, { pred_rank: 2, cote: 4, p_win: pWin[1] }),
+          ligne(3, { pred_rank: 3, cote: 4, p_win: pWin[2] }),
+        ]).liste.filter((p) => p.value),
+      )
+    // 35 % contre 25 % : exactement 10 points, marqué (malgré 0,35 − 0,25 = 0,0999…).
+    expect(marques([0.3, 0.35, 0.35])).toEqual([2, 3])
+    // 30 % contre 25 % : +20 % en relatif, l'ancienne règle le marquait ; plus maintenant.
+    expect(marques([0.45, 0.3, 0.25])).toEqual([])
+    // 61 % contre 50 % : 11 points, marqué, même pour un favori.
+    expect(marques([0.61, 0.2, 0.19])).toEqual([1])
+    // Sans cote ou sans probabilité : jamais marqué.
+    const sans = uneCourse([ligne(1, { cote: null, p_win: 0.9 }), ligne(2, { cote: 3, p_win: null })])
+    expect(sans.liste.some((p) => p.value)).toBe(false)
+  })
+
   it('les probabilités du marché sont renormalisées sur les partants cotés (somme = 1)', () => {
     const pm = c.liste.filter((p) => p.pMarche != null)
     expect(numeros(pm).sort()).toEqual([1, 2, 4])

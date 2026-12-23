@@ -25,8 +25,9 @@ import { PERIODES, bornesPeriode } from '@/lib/periodes'
  * recopiés en clair, ils deviendraient faux dès qu'ils bougent.
  *
  * Écarts à la maquette (design/INTEGRATION.md, lot 7) : le modèle ne lit pas
- * les cotes ; « Value » devient « Écart + » au seuil de MARGE_VALUE (10 %, pas
- * 25 %) et se lit après la course (cotes de clôture) ; les pourcentages ne sont
+ * les cotes ; « Value » devient « Écart + » au seuil de MARGE_VALUE (10 points
+ * de probabilité depuis le 23/12/2026, pas 25 % en relatif) et se lit après la
+ * course (cotes de clôture) ; les pourcentages ne sont
  * pas recalculés ; aucun vocabulaire du pari ; le bandeau final renvoie aux
  * courses plutôt qu'à l'inscription — le lecteur est déjà client.
  */
@@ -111,14 +112,15 @@ function Calculateur() {
   const [cote, setCote] = useState(8)
   const [modele, setModele] = useState(18)
   const implicite = 100 / cote
-  const ecart = modele > implicite * (1 + MARGE_VALUE)
+  // En POINTS de probabilité, comme le marqueur (voir MARGE_VALUE).
+  const ecart = modele - implicite >= MARGE_VALUE * 100 - 1e-9
   const fmt = (v: number) => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '')
   const marge = Math.round(MARGE_VALUE * 100)
   const verdict = ecart
-    ? `Le modèle donne ${modele} %, plus que les ${fmt(implicite)} % de la cote, au-delà de la marge de ${marge} %.`
+    ? `Le modèle donne ${modele} %, soit au moins ${marge} points de plus que les ${fmt(implicite)} % de la cote.`
     : modele <= implicite
       ? `Pas d’écart : le modèle (${modele} %) ne voit pas le cheval plus haut que la cote (${fmt(implicite)} %).`
-      : `Pas d’écart : le modèle (${modele} %) dépasse la cote (${fmt(implicite)} %), mais de moins de ${marge} %.`
+      : `Pas d’écart : le modèle (${modele} %) dépasse la cote (${fmt(implicite)} %), mais de moins de ${marge} points.`
   const barre = (v: number, accent: boolean) => (
     <span className="block h-2.5 rounded-full bg-track overflow-hidden">
       <span className={`block h-full rounded-full ${accent ? 'bg-accent' : 'bg-faint'}`} style={{ width: `${Math.min(100, v * 2)}%` }} />
@@ -385,9 +387,9 @@ export default function Methode() {
           <Section id="ecart" titre="Quand le modèle voit plus haut que la cote">
             <Paragraphe>
               Un partant est marqué <span className="chip-accent align-middle">{LIBELLE_ECART}</span> quand ses chances
-              selon le modèle dépassent d’au moins {Math.round(MARGE_VALUE * 100)}&nbsp;% celles qu’implique sa cote (en
-              relatif&nbsp;: 23&nbsp;% contre 20&nbsp;%, par exemple). Autrement dit, le modèle le voit plus haut que le
-              marché.
+              selon le modèle dépassent d’au moins {Math.round(MARGE_VALUE * 100)}&nbsp;points celles qu’implique sa
+              cote (25&nbsp;% contre 15&nbsp;%, par exemple). Autrement dit, le modèle le voit nettement plus haut que
+              le marché.
             </Paragraphe>
             <Paragraphe>
               {LIBELLE_ECART} ne veut pas dire «&nbsp;va gagner&nbsp;»&nbsp;: un partant marqué à 10&nbsp;% gagne, en
