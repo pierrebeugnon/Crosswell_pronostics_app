@@ -4,8 +4,12 @@
 -- À appliquer après 031. Décisions du fondateur le 28/12/2026 : « Mets PSF-V0
 -- sur le modèle client. Il est devant tous les modèles niveau PSF », puis
 -- « Mets M12 en replis ». Seuils de confiance inchangés (46 / 27 %).
--- À APPLIQUER LE SOIR, après la dernière course : l'app promet une seule
--- publication par jour.
+-- APPLIQUÉE LE 28/12/2026 À 22 h 04 (Paris), après la dernière course (départ
+-- 21 h 17) : l'app promet une seule publication par jour. L'application avait
+-- été promue en production à 21 h 57 ; vérifié dans les journaux de l'API
+-- (filtre `model_version` à quatre noms depuis crosswell-pronostics.vercel.app)
+-- AVANT d'appliquer. ⚠️ Un push sur `refonte-arrivee` ne met PAS à jour cette
+-- adresse : il faut promouvoir le déploiement en production dans Vercel.
 --
 -- ## Ce que dit la mesure (live apparié du 01/11 au 27/12 contre TS.remplace)
 --
@@ -177,7 +181,7 @@ CREATE OR REPLACE VIEW public.client_chevaux AS
    FROM chevaux.profile p
   WHERE (EXISTS ( SELECT 1
            FROM modele_prediction_engagement.predictions_log l
-          WHERE l.id_fg = p."ID_FG" AND (l.model_version = crosswell_modele_client() OR l.model_version = crosswell_modele_repli() OR l.model_version = crosswell_modele_secours())));
+          WHERE l.id_fg = p."ID_FG" AND (l.model_version = public.crosswell_modele_client() OR l.model_version = public.crosswell_modele_repli() OR l.model_version = public.crosswell_modele_secours())));
 
 CREATE OR REPLACE VIEW public.client_cotes AS
  SELECT reunion_date,
@@ -190,7 +194,7 @@ CREATE OR REPLACE VIEW public.client_cotes AS
    FROM modele_prediction_engagement.cotes_jour c
   WHERE cote IS NOT NULL AND cote > 1::numeric AND (EXISTS ( SELECT 1
            FROM modele_prediction_engagement.predictions_log l
-          WHERE (l.model_version = crosswell_modele_client() OR l.model_version = crosswell_modele_repli() OR l.model_version = crosswell_modele_secours()) AND l.reunion_date = c.reunion_date AND l.hippodrome = c.hippodrome AND l.course_num = c.course_num));
+          WHERE (l.model_version = public.crosswell_modele_client() OR l.model_version = public.crosswell_modele_repli() OR l.model_version = public.crosswell_modele_secours()) AND l.reunion_date = c.reunion_date AND l.hippodrome = c.hippodrome AND l.course_num = c.course_num));
 
 CREATE OR REPLACE VIEW public.client_entourage_du_jour AS
  SELECT DISTINCT ON (cheval_id) cheval_id AS id_fg,
@@ -200,7 +204,7 @@ CREATE OR REPLACE VIEW public.client_entourage_du_jour AS
    FROM chevaux.performances f
   WHERE (EXISTS ( SELECT 1
            FROM modele_prediction_engagement.predictions_log l
-          WHERE l.id_fg = f.cheval_id AND (l.model_version = crosswell_modele_client() OR l.model_version = crosswell_modele_repli() OR l.model_version = crosswell_modele_secours()) AND l.reunion_date >= CURRENT_DATE)) AND ( SELECT crosswell_acces_complet() AS crosswell_acces_complet)
+          WHERE l.id_fg = f.cheval_id AND (l.model_version = public.crosswell_modele_client() OR l.model_version = public.crosswell_modele_repli() OR l.model_version = public.crosswell_modele_secours()) AND l.reunion_date >= CURRENT_DATE)) AND ( SELECT public.crosswell_acces_complet() AS crosswell_acces_complet)
   ORDER BY cheval_id, date DESC;
 
 CREATE OR REPLACE VIEW public.client_performances AS
@@ -218,7 +222,7 @@ CREATE OR REPLACE VIEW public.client_performances AS
    FROM chevaux.performances f
   WHERE (EXISTS ( SELECT 1
            FROM modele_prediction_engagement.predictions_log l
-          WHERE l.id_fg = f.cheval_id AND (l.model_version = crosswell_modele_client() OR l.model_version = crosswell_modele_repli() OR l.model_version = crosswell_modele_secours())));
+          WHERE l.id_fg = f.cheval_id AND (l.model_version = public.crosswell_modele_client() OR l.model_version = public.crosswell_modele_repli() OR l.model_version = public.crosswell_modele_secours())));
 
 COMMIT;
 
@@ -237,6 +241,8 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY public.journees_publiques;
 --   SELECT model_version, count(DISTINCT (reunion_date, hippodrome, course_num))
 --     FROM public.crosswell_predictions_servies GROUP BY 1;
 --     → PSF.v0 1 004 · M12.vitesse-tendances 285 · M9ter.etranger 857 (au 28/12)
+--   (constaté à l'application : 1 004 · 285 · 857, 109 journées publiques du
+--   11/09 au 28/12, les 18 courses du 28/12 sur PSF.v0)
 --   Aucune course à deux modèles :
 --   SELECT count(*) FROM (SELECT 1 FROM public.crosswell_predictions_servies
 --     GROUP BY reunion_date, hippodrome, course_num
