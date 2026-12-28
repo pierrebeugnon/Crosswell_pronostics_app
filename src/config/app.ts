@@ -32,7 +32,8 @@
 export const MODELE_CLIENT = 'PSF.v0'
 
 /**
- * LE MODÈLE PRÉCÉDENT, ACCEPTÉ LE TEMPS DE LA BASCULE. L'application filtre
+ * LE MODÈLE PRÉCÉDENT, ACCEPTÉ LE TEMPS DE LA BASCULE (son repli, M9ter, est
+ * déjà dans la liste : c'est `MODELE_SECOURS`). L'application filtre
  * `model_version` (services/predictions.ts) ; la base ne rend qu'un modèle par
  * course. Déployée AVANT la migration `db/032`, cette version doit lire aussi
  * bien l'ancien état (TS.remplace servi) que le nouveau (PSF.v0 servi) : sans
@@ -43,12 +44,26 @@ export const MODELE_CLIENT = 'PSF.v0'
 export const MODELE_PRECEDENT = 'TS.remplace'
 
 /**
- * LE REPLI, COURSE PAR COURSE (db/023, db/032). PSF.v0 s'abstient quand M12
- * manque (il en lit le vecteur) ; la base sert alors M9ter sur cette course
- * (`crosswell_predictions_servies`). Une course n'a jamais qu'UN modèle, que
- * `model_version` nomme. Doit concorder avec `crosswell_modele_repli()`.
+ * LE REPLI, COURSE PAR COURSE (db/023, db/032), SUR DEUX ÉTAGES. Une course n'a
+ * jamais qu'UN modèle, que `model_version` nomme : PSF.v0 s'il l'a prédite,
+ * sinon M12 (`MODELE_REPLI`), sinon M9ter (`MODELE_SECOURS`).
+ *
+ * M12 EN REPLI depuis le 28/12/2026 (décision du fondateur : « Mets M12 en
+ * replis »). C'est la base de PSF.v0, à la même échelle de probabilités : il
+ * couvre les matins où seule l'étape PSF tombe (13 des 16 courses sans PSF.v0
+ * du 01/11 au 28/12). Doit concorder avec `crosswell_modele_repli()`.
  */
-export const MODELE_REPLI = 'M9ter.etranger'
+export const MODELE_REPLI = 'M12.vitesse-tendances'
+
+/**
+ * LE DERNIER SECOURS. PSF.v0 lit le vecteur de M12 : quand M12 manque (écarté
+ * par son essai du matin, hors budget), les deux manquent ENSEMBLE, et un repli
+ * sur M12 seul laisserait l'application vide. M9ter tient sans eux. Il porte
+ * aussi l'historique d'avant le 19/10/2026, premier jour de M12 : sans lui,
+ * « Nos résultats » et le calendrier public perdraient 857 courses (11/09 →
+ * 18/10). Doit concorder avec `crosswell_modele_secours()`.
+ */
+export const MODELE_SECOURS = 'M9ter.etranger'
 
 /** Nom public du modèle. Le client ne voit jamais `rating+forme.v1`. */
 export const NOM_SCORE = 'Score Crosswell'
@@ -190,8 +205,9 @@ export const DATE_CORRECTION_MESURE = '2026-09-14'
  * bougent sans explication datée ressemblent à une retouche.
  *
  * Le 28/12/2026, l'historique devient : PSF.v0 depuis le 01/11 (sa mise en
- * service interne, `DATE_DEBUT_MODELE`), M9ter avant et sur toute course que
- * PSF.v0 n'a pas prédite. ⚠️ C'est la date de la MIGRATION `db/032` : si elle
+ * service interne, `DATE_DEBUT_MODELE`) ; M12 du 19/10 au 31/10 et sur toute
+ * course que PSF.v0 n'a pas prédite ; M9ter avant le 19/10 et sur toute course
+ * que ni l'un ni l'autre n'a prédite. ⚠️ C'est la date de la MIGRATION `db/032` : si elle
  * est appliquée un autre soir, cette date suit.
  */
 export const DATE_CHANGEMENT_MODELE = '2026-12-28'

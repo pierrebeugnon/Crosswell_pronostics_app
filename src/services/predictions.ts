@@ -1,4 +1,4 @@
-import { DEMO, MODELE_CLIENT, MODELE_PRECEDENT, MODELE_REPLI } from '@/config/app'
+import { DEMO, MODELE_CLIENT, MODELE_PRECEDENT, MODELE_REPLI, MODELE_SECOURS } from '@/config/app'
 import { supabase, VUE_PREDICTIONS, configure } from '@/lib/supabase'
 import { lignesDemo } from '@/lib/demo'
 import { verrouillerLignes } from '@/lib/acces'
@@ -25,14 +25,15 @@ const PAGES_MAX = 60
 type Filtre = (q: ReturnType<typeof requete>) => ReturnType<typeof requete>
 
 function requete() {
-  // Le modèle servi ET son repli (db/023) : la base ne rend qu'un modèle par
-  // course. Filtrer sur le seul MODELE_CLIENT viderait les courses en repli.
+  // Le modèle servi, son repli ET le dernier secours (db/023, db/032) : la base
+  // ne rend qu'un modèle par course. Filtrer sur le seul MODELE_CLIENT viderait
+  // les courses en repli, et tout l'historique d'avant sa mise en service.
   // MODELE_PRECEDENT (db/032) : cette version est déployée AVANT la migration
   // et doit lire l'ancien état ; après elle, la base ne le rend plus.
   return supabase
     .from(VUE_PREDICTIONS)
     .select('*')
-    .in('model_version', [MODELE_CLIENT, MODELE_REPLI, MODELE_PRECEDENT])
+    .in('model_version', [MODELE_CLIENT, MODELE_REPLI, MODELE_SECOURS, MODELE_PRECEDENT])
 }
 
 /**
