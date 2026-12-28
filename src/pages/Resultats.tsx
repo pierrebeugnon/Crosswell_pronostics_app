@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AVERTISSEMENT, DATE_CHANGEMENT_MODELE, DATE_CORRECTION_MESURE, NOM_SCORE, SEUIL_ECHANTILLON, SEUIL_TRANCHE } from '@/config/app'
+import { AVERTISSEMENT, DATE_CHANGEMENT_MODELE, DATE_CORRECTION_MESURE, DATE_DEBUT_MODELE, NOM_SCORE, SEUIL_ECHANTILLON, SEUIL_TRANCHE } from '@/config/app'
 import type { LignePrediction } from '@/types'
 import { chargerHistorique } from '@/services/predictions'
 import { construireCourses } from '@/lib/aggregate'
@@ -314,16 +314,18 @@ export default function Resultats() {
           )}
 
           {/* LE CHANGEMENT DE MODÈLE SE DIT, IL NE SE SUBIT PAS. Cette page
-              recalcule tout sur le modèle servi : le 09/11/2026, les taux ont
-              changé (nouveau modèle depuis le 31/10, le précédent avant).
-              Sans cette phrase, un
+              recalcule tout sur le modèle servi : à chaque changement
+              (09/11/2026, puis 28/12/2026), les taux changent — le nouveau
+              modèle depuis son premier jour de calcul interne, le repli avant.
+              Les deux dates se lisent dans config/app.ts. Sans cette phrase, un
               client fidèle verrait des chiffres bouger sans raison — ce qui
               ressemble à une retouche, pas à de la rigueur. */}
           <p className="text-[0.8125rem] text-soft leading-relaxed px-4 py-3 rounded-xl bg-raised border border-line-strong">
             Depuis le {dateCourte(DATE_CHANGEMENT_MODELE)} {DATE_CHANGEMENT_MODELE.slice(0, 4)}, les pronostics sont
-            calculés par une nouvelle version du {NOM_SCORE}. Les taux ci-dessus portent sur elle depuis le
-            31&nbsp;octobre 2026, date à laquelle elle calculait déjà en interne, et sur la version précédente
-            avant&nbsp;: ils ne sont pas comparables à ceux publiés avant cette date.
+            calculés par une nouvelle version du {NOM_SCORE}. Les taux ci-dessus portent sur elle depuis le{' '}
+            {dateCourte(DATE_DEBUT_MODELE)} {DATE_DEBUT_MODELE.slice(0, 4)}, date à laquelle elle calculait déjà en
+            interne, et sur une version précédente avant&nbsp;: ils ne sont pas comparables à ceux publiés avant
+            cette date.
           </p>
 
           <p className="text-xs text-muted leading-relaxed pt-2">
