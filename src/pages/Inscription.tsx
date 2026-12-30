@@ -9,7 +9,9 @@ import { EncartMajeurs } from '@/components/layout/EncartMajeurs'
 import { Champ } from '@/components/ui/Champ'
 import { Chargement } from '@/components/ui/Chargement'
 import { AVERTISSEMENT, CONTACT, DEMO, URL_SITE } from '@/config/app'
-import { FORMULES, estFormule, formule, type CleFormule } from '@/config/formules'
+import { FORMULES, OFFRE_ESSAI, estFormule, formule, type CleFormule } from '@/config/formules'
+import { finOffreEssai } from '@/lib/acces'
+import { dateLongue, jourParis } from '@/lib/format'
 import {
   formaterSaisieDate,
   libellePaiement,
@@ -272,6 +274,8 @@ function EtapeConfirmation({ email }: { email: string | null }) {
 }
 
 function EtapeFormule({ choisie, onChoisir, onContinuer }: { choisie: CleFormule; onChoisir: (c: CleFormule) => void; onContinuer: () => void }) {
+  const { acces } = useAcces()
+  const finOffre = finOffreEssai(acces)
   return (
     <div className="w-full max-w-[45rem] flex flex-col gap-5 animate-fade-up">
       <Titre
@@ -283,6 +287,7 @@ function EtapeFormule({ choisie, onChoisir, onContinuer }: { choisie: CleFormule
         <legend className="sr-only">Formule</legend>
         {FORMULES.map((f) => {
           const coche = f.cle === choisie
+          const offre = f.cle === 'mois' && finOffre != null
           return (
             <label
               key={f.cle}
@@ -309,10 +314,16 @@ function EtapeFormule({ choisie, onChoisir, onContinuer }: { choisie: CleFormule
                   )}
                 </span>
                 <span className="text-[0.8125rem] font-medium leading-normal text-muted">{f.description}</span>
+                {offre && (
+                  <span className="text-[0.8125rem] font-bold leading-normal text-accent">
+                    Votre offre de fin d’essai, jusqu’au {dateLongue(jourParis(new Date(finOffre)))}
+                  </span>
+                )}
               </span>
               <span className="num shrink-0 flex flex-col items-end">
-                <span className="text-[1.25rem] font-extrabold whitespace-nowrap">{f.prix}</span>
-                <span className="text-xs font-semibold text-faint whitespace-nowrap">{f.periode}</span>
+                <span className="text-[1.25rem] font-extrabold whitespace-nowrap">{offre ? OFFRE_ESSAI.prix : f.prix}</span>
+                <span className="text-xs font-semibold text-faint whitespace-nowrap">{offre ? 'le 1er mois' : f.periode}</span>
+                {offre && <span className="text-xs font-semibold text-faint whitespace-nowrap">puis {f.prix} / mois</span>}
               </span>
             </label>
           )
@@ -327,7 +338,9 @@ function EtapeFormule({ choisie, onChoisir, onContinuer }: { choisie: CleFormule
 
 function EtapePaiement({ pass, onRetour }: { pass: Pass; onRetour: () => void }) {
   const naviguer = useNavigate()
+  const { acces } = useAcces()
   const f = formule(pass)
+  const offre = pass === 'mois' && finOffreEssai(acces) != null
   const [accord, setAccord] = useState(false)
   const [erreurAccord, setErreurAccord] = useState<string | undefined>()
   const [erreur, setErreur] = useState<string | null>(null)
@@ -389,7 +402,7 @@ function EtapePaiement({ pass, onRetour }: { pass: Pass; onRetour: () => void })
             Retour
           </button>
           <button type="button" onClick={payer} disabled={enCours} className="btn-accent !h-[3.25rem] !text-[0.9375rem] grow">
-            {enCours ? 'Ouverture du paiement…' : libellePaiement(pass)}
+            {enCours ? 'Ouverture du paiement…' : libellePaiement(pass, offre)}
           </button>
         </div>
       </div>
@@ -397,11 +410,11 @@ function EtapePaiement({ pass, onRetour }: { pass: Pass; onRetour: () => void })
         <span className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-faint">Récapitulatif</span>
         <span className="text-[1rem] font-extrabold">{f.nom}</span>
         <span className="num flex items-baseline gap-1.5">
-          <span className="text-[1.4375rem] font-extrabold">{f.prix}</span>
-          <span className="text-[0.8125rem] font-semibold text-faint">{f.periode} · TTC</span>
+          <span className="text-[1.4375rem] font-extrabold">{offre ? OFFRE_ESSAI.prix : f.prix}</span>
+          <span className="text-[0.8125rem] font-semibold text-faint">{offre ? 'le 1er mois' : f.periode} · TTC</span>
         </span>
         <ul className="flex flex-col gap-2 pt-3.5 border-t border-track text-[0.8125rem] font-medium leading-normal text-muted">
-          {lignesRecapitulatif(pass).map((l) => (
+          {lignesRecapitulatif(pass, offre).map((l) => (
             <li key={l}>{l}</li>
           ))}
         </ul>

@@ -1,4 +1,4 @@
-import { estFormule, type CleFormule } from '@/config/formules'
+import { OFFRE_ESSAI, estFormule, type CleFormule } from '@/config/formules'
 import { minutesDe } from '@/lib/journee'
 import type { Course, LignePrediction } from '@/types'
 
@@ -38,6 +38,19 @@ export function joursEssaiRestants(a: Acces, maintenantMs: number = Date.now()):
   if (a.statut !== 'essai' || !a.complet || !a.accesJusqua) return null
   const reste = new Date(a.accesJusqua).getTime() - maintenantMs
   return reste > 0 ? Math.ceil(reste / 86_400_000) : null
+}
+
+/**
+ * L'offre de fin d'essai de ce compte : sa date limite (ISO), ou null s'il n'y a
+ * pas droit. MÊME RÈGLE que `offreEssaiApplicable` (supabase/functions/_shared/
+ * regles.ts), qui décide de la remise à la caisse. Jusqu'au 30/12/2026 l'app
+ * l'ignorait : elle affichait 12,99 € à des clients à qui un e-mail promettait
+ * 4,99 €, et aucun n'est allé jusqu'à Stripe.
+ */
+export function finOffreEssai(a: Acces | null, maintenantMs: number = Date.now()): string | null {
+  if (!a || a.statut !== 'essai' || !a.accesJusqua) return null
+  const fin = new Date(a.accesJusqua).getTime() + OFFRE_ESSAI.dureeMs
+  return Number.isFinite(fin) && maintenantMs < fin ? new Date(fin).toISOString() : null
 }
 
 export interface Acces {

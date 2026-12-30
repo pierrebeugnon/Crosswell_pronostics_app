@@ -1,5 +1,5 @@
 import { AVERTISSEMENT } from '@/config/app'
-import { PASS_MOINS_CHER, formule, type CleFormule } from '@/config/formules'
+import { OFFRE_ESSAI, PASS_MOINS_CHER, formule, type CleFormule } from '@/config/formules'
 import { age } from '@/lib/fiche'
 import { nettoyerPrenom } from '@/lib/prenom'
 
@@ -85,16 +85,24 @@ export function texteConsentement(cle: Pass): string {
 }
 
 /** Le récapitulatif de la maquette, sous le prix. */
-export function lignesRecapitulatif(cle: Pass): string[] {
+export function lignesRecapitulatif(cle: Pass, offre = false): string[] {
   const communes = ['Reçu envoyé par e-mail après le paiement']
   if (cle === 'jour') return ['Paiement unique, aucun renouvellement', 'Accès à toutes les courses pendant 24 h dès le paiement', ...communes]
   if (cle === 'an')
     return ['Sans engagement au-delà de l’année', 'Renouvellement automatique chaque année, avec un rappel par e-mail avant l’échéance', ...communes]
+  if (offre)
+    return [
+      `${OFFRE_ESSAI.prix} le premier mois, puis ${formule(cle).prix} par mois`,
+      'Sans engagement, résiliable à tout moment',
+      'Renouvellement automatique chaque mois',
+      ...communes,
+    ]
   return ['Sans engagement, résiliable à tout moment', 'Renouvellement automatique chaque mois', ...communes]
 }
 
-export function libellePaiement(cle: Pass): string {
+export function libellePaiement(cle: Pass, offre = false): string {
   const f = formule(cle)
+  if (offre) return `Payer ${OFFRE_ESSAI.prix} et démarrer`
   return cle === 'jour' ? `Payer ${f.prix} et débloquer 24 h` : `Payer ${f.prix} et démarrer`
 }
 

@@ -40,5 +40,13 @@ export const formule = (cle: CleFormule): Formule => FORMULES.find((f) => f.cle 
 
 export const estFormule = (v: string | null): v is CleFormule => FORMULES.some((f) => f.cle === v)
 
+/**
+ * L'OFFRE DE FIN D'ESSAI (`db/030`) : le Pass mensuel à 4,99 € le premier mois,
+ * pendant l'essai et 48 h après. C'est `paiement-session` qui l'applique chez
+ * Stripe (`offreEssaiApplicable`, coupon STRIPE_COUPON_ESSAI) ; ces valeurs ne
+ * servent qu'à l'AFFICHER, et un test les compare à celles du serveur.
+ */
+export const OFFRE_ESSAI = { prix: '4,99 €', prixCentimes: 499, dureeMs: 48 * 3_600_000 } as const
+
 /** Le moins cher des Pass, pour « dès 4,99 € ». */
 export const PASS_MOINS_CHER = FORMULES.filter((f) => f.prixCentimes > 0).sort((a, b) => a.prixCentimes - b.prixCentimes)[0]

@@ -7,7 +7,7 @@ import { ACCES_SANS_FILTRE, lireAcces, type Acces } from '@/lib/acces'
  *
  * DÉMONSTRATION : Pass mensuel actif par défaut ; `?acces=gratuit` dans
  * l'adresse montre la formule Gratuit (retenu pour l'onglet), `?acces=pass` y
- * revient.
+ * revient. `?acces=essai` montre un essai en cours, avec l'offre de fin d'essai.
  */
 const CLE_DEMO = 'crosswell.demo.acces'
 
@@ -15,7 +15,7 @@ export function accesDemoGratuit(): boolean {
   if (typeof window === 'undefined') return false
   try {
     const demande = new URLSearchParams(window.location.search).get('acces')
-    if (demande === 'gratuit' || demande === 'pass') window.sessionStorage.setItem(CLE_DEMO, demande)
+    if (demande === 'gratuit' || demande === 'pass' || demande === 'essai') window.sessionStorage.setItem(CLE_DEMO, demande)
     return window.sessionStorage.getItem(CLE_DEMO) === 'gratuit'
   } catch {
     return false
@@ -25,6 +25,8 @@ export function accesDemoGratuit(): boolean {
 export async function chargerAcces(): Promise<Acces> {
   if (DEMO) {
     if (accesDemoGratuit()) return { complet: false, formule: 'gratuit', statut: 'aucun', accesJusqua: null, clientStripe: false }
+    if (window.sessionStorage.getItem(CLE_DEMO) === 'essai')
+      return { complet: true, formule: 'gratuit', statut: 'essai', accesJusqua: new Date(Date.now() + 5 * 3_600_000).toISOString(), clientStripe: false }
     const fin = new Date(Date.now() + 20 * 86_400_000).toISOString()
     return { complet: true, formule: 'mois', statut: 'actif', accesJusqua: fin, clientStripe: true }
   }
