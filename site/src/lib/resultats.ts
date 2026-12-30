@@ -322,11 +322,12 @@ export function probasMarche(course: CoursePublique): Map<number, number> {
 }
 
 /**
- * « Écart + » : notre probabilité dépasse d'au moins `MARGE_ECART` (en
- * relatif) celle qu'implique la cote, marge de l'opérateur retirée.
+ * « Écart + » : notre probabilité dépasse d'au moins `MARGE_ECART`, en POINTS
+ * de probabilité, celle qu'implique la cote, marge de l'opérateur retirée.
+ * Copie conforme de la règle de `versPartant` dans `../src/lib/aggregate.ts`.
  *
  * Le marqueur se lit APRÈS COUP : les cotes servies sont des cotes de clôture.
  * Ce n'est pas un conseil de mise, c'est un écart entre deux estimations.
  */
 export const ecartPlus = (pWin: number | null, pMarche: number | undefined) =>
-  pWin != null && pMarche != null && pWin > pMarche + MARGE_ECART * pMarche
+  pWin != null && pMarche != null && pWin - pMarche >= MARGE_ECART - 1e-9

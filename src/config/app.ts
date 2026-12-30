@@ -15,21 +15,55 @@
  * les deux divergent, l'intersection des filtres est vide et l'application
  * s'affiche sans aucune course, sans lever la moindre erreur.
  *
- * `TS.remplace` depuis le 09/11/2026 au soir (décision du fondateur), après
- * `M9ter.etranger` (02/11 → 09/11), `M9bis.niveau` (03/10 → 02/11) et
- * `rating+forme.v1`. Mesure live appariée du 31/10 au 08/11, 198 courses :
- * victoire du 1er +1,5 pt [−3,0 ; +6,1], C-index +0,27 [−0,56 ; +1,11] —
- * en sa faveur, rien de significatif.
+ * `PSF.v0` depuis le 28/12/2026 au soir (décision du fondateur : « Mets
+ * PSF-V0 sur le modèle client. Il est devant tous les modèles niveau PSF »),
+ * après `TS.remplace` (09/11 → 28/12), `M9ter.etranger` (02/11 → 09/11),
+ * `M9bis.niveau` (03/10 → 02/11) et `rating+forme.v1`. Mesure live appariée
+ * du 01/11 au 27/12 contre TS.remplace, 961 courses : victoire du 1er
+ * 26,5 % contre 26,0 % (255 contre 250), 1er dans les trois premiers 59,0 %
+ * contre 57,3 % ; hors handicap 186 gagnants contre 179 sur 589 courses ;
+ * plat sur sable fibré, 418 courses : 101 gagnants chacun, 230 contre 216
+ * dans les trois premiers. En sa faveur ; sur les gagnants, rien de
+ * significatif. ⚠️ PSF.v0 est l'essai d'hiver du pipeline : son critère figé
+ * (pipeline/modeles/psf/critere_hiver.md) ne se juge qu'au 31/03/2027, et le
+ * pipeline ne le sert que jusqu'à cette date tant que `servi_jusqu_a` n'est
+ * pas repoussé — au-delà, toutes les courses passeraient en repli.
  */
-export const MODELE_CLIENT = 'TS.remplace'
+export const MODELE_CLIENT = 'PSF.v0'
 
 /**
- * LE REPLI, COURSE PAR COURSE (db/023). TS.remplace s'abstient quand M12 ou la
- * note TrueSkill de la nuit manque ; la base sert alors M9ter sur cette course
- * (`crosswell_predictions_servies`). Une course n'a jamais qu'UN modèle, que
- * `model_version` nomme. Doit concorder avec `crosswell_modele_repli()`.
+ * LE MODÈLE PRÉCÉDENT, ACCEPTÉ LE TEMPS DE LA BASCULE (son repli, M9ter, est
+ * déjà dans la liste : c'est `MODELE_SECOURS`). L'application filtre
+ * `model_version` (services/predictions.ts) ; la base ne rend qu'un modèle par
+ * course. Déployée AVANT la migration `db/032`, cette version doit lire aussi
+ * bien l'ancien état (TS.remplace servi) que le nouveau (PSF.v0 servi) : sans
+ * cette tolérance, l'écran serait vide entre le déploiement et la migration.
+ * Après la migration la base ne rend plus jamais ce modèle : la ligne ne
+ * coûte rien, et se retire au prochain changement.
  */
-export const MODELE_REPLI = 'M9ter.etranger'
+export const MODELE_PRECEDENT = 'TS.remplace'
+
+/**
+ * LE REPLI, COURSE PAR COURSE (db/023, db/032), SUR DEUX ÉTAGES. Une course n'a
+ * jamais qu'UN modèle, que `model_version` nomme : PSF.v0 s'il l'a prédite,
+ * sinon M12 (`MODELE_REPLI`), sinon M9ter (`MODELE_SECOURS`).
+ *
+ * M12 EN REPLI depuis le 28/12/2026 (décision du fondateur : « Mets M12 en
+ * replis »). C'est la base de PSF.v0, à la même échelle de probabilités : il
+ * couvre les matins où seule l'étape PSF tombe (13 des 16 courses sans PSF.v0
+ * du 01/11 au 28/12). Doit concorder avec `crosswell_modele_repli()`.
+ */
+export const MODELE_REPLI = 'M12.vitesse-tendances'
+
+/**
+ * LE DERNIER SECOURS. PSF.v0 lit le vecteur de M12 : quand M12 manque (écarté
+ * par son essai du matin, hors budget), les deux manquent ENSEMBLE, et un repli
+ * sur M12 seul laisserait l'application vide. M9ter tient sans eux. Il porte
+ * aussi l'historique d'avant le 19/10/2026, premier jour de M12 : sans lui,
+ * « Nos résultats » et le calendrier public perdraient 857 courses (11/09 →
+ * 18/10). Doit concorder avec `crosswell_modele_secours()`.
+ */
+export const MODELE_SECOURS = 'M9ter.etranger'
 
 /** Nom public du modèle. Le client ne voit jamais `rating+forme.v1`. */
 export const NOM_SCORE = 'Score Crosswell'
@@ -59,6 +93,12 @@ export const SEUIL_TRANCHE = 20
  * dépend que de sa probabilité de victoire : « Élevée » à partir de 46 %,
  * « Moyenne » de 27 à 46 %, « Faible » en dessous. La page Méthode les cite.
  *
+ * INCHANGÉS AU 28/12/2026 : PSF.v0 annonce ses chances à la même échelle que
+ * TS.remplace (rang 1 à 26,9 % en moyenne contre 27,2 %, du 01/11 au 27/12,
+ * ~990 courses). « Élevée » : 5,8 % des courses, son favori y gagne 45,6 %
+ * (TS.remplace : 6,7 % et 42,4 %) ; « Moyenne » 36 %, il y gagne 33 % ;
+ * « Faible » 58 %, il y gagne 20 %.
+ *
  * 46 / 27 DEPUIS LE 09/11/2026 (TS.remplace annonce des chances un peu plus
  * franches que M9ter : rang 1 à 30,2 % en moyenne contre 28,3 %, du 31/10 au
  * 08/11 ; ces seuils gardent « Élevée » à ~11 % des courses).
@@ -77,7 +117,8 @@ export const SEUILS_CONFIANCE = { elevee: 0.46, moyenne: 0.27 } as const
  * à 13 % (TS-R) en live du 19/10 au 21/11 (une course sur six), 14 % hors
  * ligne sur 12 748 courses de 2024 et 2026. La probabilité du rang 1 trie
  * mieux que la taille du peloton ou le handicap, qui n'ajoutent rien à
- * probabilité égale. Même seuil pour M12 et TS-R.
+ * probabilité égale. Même seuil pour M12 et TS-R. PSF.v0 (28/12/2026) : une
+ * course sur cinq sous le seuil, son rang 1 y gagne 13 % (01/11 au 27/12).
  */
 export const SEUIL_PELOTON_OUVERT = 0.18
 
@@ -162,13 +203,39 @@ export const DATE_CORRECTION_MESURE = '2026-09-14'
  * (sa mise en service interne), M9ter sur toute course que TS.remplace n'a pas
  * prédite (02/11/2026 pour M9ter, 03/10/2026 pour M9bis). Des chiffres qui
  * bougent sans explication datée ressemblent à une retouche.
+ *
+ * Le 28/12/2026, l'historique devient : PSF.v0 depuis le 01/11 (sa mise en
+ * service interne, `DATE_DEBUT_MODELE`) ; M12 du 19/10 au 31/10 et sur toute
+ * course que PSF.v0 n'a pas prédite ; M9ter avant le 19/10 et sur toute course
+ * que ni l'un ni l'autre n'a prédite. ⚠️ C'est la date de la MIGRATION `db/032` : si elle
+ * est appliquée un autre soir, cette date suit.
  */
-export const DATE_CHANGEMENT_MODELE = '2026-11-09'
+export const DATE_CHANGEMENT_MODELE = '2026-12-28'
+
+/**
+ * Premier jour où le modèle servi calculait déjà, en interne : l'historique de
+ * « Nos résultats » porte sur lui depuis ce jour, sur le repli avant. La page
+ * le dit en clair, à côté de `DATE_CHANGEMENT_MODELE`.
+ */
+export const DATE_DEBUT_MODELE = '2026-11-01'
 
 /**
  * Écart minimal entre notre probabilité et celle du marché pour qu'un partant
- * soit signalé comme « value ». 10 % de marge : en deçà, l'écart tient au bruit
- * d'estimation plus qu'à un désaccord réel avec le marché.
+ * soit marqué « Écart + » : 10 POINTS de probabilité (0,25 contre 0,15), et
+ * non plus 10 % en relatif.
+ *
+ * EN POINTS DEPUIS LE 23/12/2026. La règle relative (p > 1,1 × marché)
+ * marquait 45 % des partants, dans 99 % des courses : des outsiders à 27 de
+ * cote en moyenne, qui gagnaient 6,0 % du temps quand nous annoncions 10,0 %
+ * et le marché 6,6 % (836 courses cotées de TS.remplace, du 31/10 au 22/12).
+ * Un point d'écart sur un cheval à 5 % suffisait. En points, le marqueur
+ * tombe à 2 % des partants, une course sur cinq, des chevaux à 8 de cote en
+ * moyenne : il redevient un signalement.
+ *
+ * CE QU'IL NE DIT TOUJOURS PAS : que nous avons raison. Les chevaux marqués à
+ * 10 points gagnent 18,9 % du temps, pour 30,5 % annoncés par nous et 16,5 %
+ * par le marché. C'est un désaccord, pas un avantage (187 chevaux, trop peu
+ * pour conclure dans un sens). Doit rester égal à `MARGE_ECART` du site.
  */
 export const MARGE_VALUE = 0.1
 
