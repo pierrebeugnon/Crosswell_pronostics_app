@@ -114,7 +114,9 @@ export default function Connexion() {
       </div>
     )
   }
-  if (connecte) return <Navigate to="/" replace />
+  // `retour`, et non l'accueil : la session s'ouvre parfois avant que la
+  // navigation de `soumettre` ne parte, et l'accueil effaçait la destination.
+  if (connecte) return <Navigate to={retour} replace />
 
   const formulaire = lienEnvoye ? (
     <div className="flex flex-col gap-5" role="status">

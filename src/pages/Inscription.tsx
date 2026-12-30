@@ -519,7 +519,13 @@ export default function Inscription() {
   // revient au compte (la formule choisie sur le site est gardée). Un client
   // déjà connecté, lui, passe directement au choix de la formule.
   let etape = demandee
-  if (!connecte && (etape === 'formule' || etape === 'paiement' || etape === 'bienvenue')) {
+  // Formule ou paiement sans session : c'est un client qui a DÉJÀ un compte (le
+  // bouton de l'offre dans un e-mail, ouvert déconnecté). On le connecte, puis
+  // on le ramène ici — « Créer votre compte » lui faisait perdre l'offre.
+  if (!connecte && (etape === 'formule' || etape === 'paiement')) {
+    return <Navigate to="/connexion" replace state={{ retour: `/inscription?etape=${etape}&formule=${choisie}` }} />
+  }
+  if (!connecte && etape === 'bienvenue') {
     return <Navigate to={`/inscription?formule=${choisie}`} replace />
   }
   if (connecte && etape === 'compte') etape = 'formule'
