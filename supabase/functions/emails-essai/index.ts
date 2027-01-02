@@ -32,7 +32,7 @@ const RESEND = env('RESEND_API_KEY')
 const EXPEDITEUR = env('EMAIL_EXPEDITEUR') || 'Crosswell Pronostics <contact@crosswell.io>'
 const REPONDRE_A = 'contact@crosswell.io'
 const OFFRE = Boolean(env('STRIPE_COUPON_ESSAI'))
-const APP = (env('APP_URL').split(',')[0] || 'https://crosswell-pronostics.vercel.app').trim().replace(/\/$/, '')
+const APP = (env('APP_URL').split(',')[0] || 'https://app.prono.crosswell.io').trim().replace(/\/$/, '')
 const SOI = `${env('SUPABASE_URL').replace(/\/$/, '')}/functions/v1/emails-essai`
 
 const admin = createClient(env('SUPABASE_URL'), CLE_SERVICE, { auth: { persistSession: false, autoRefreshToken: false } })

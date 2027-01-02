@@ -21,7 +21,7 @@ import {
  */
 
 /** Même valeur que dans `api/resultats.ts` et `scripts/apres-build.mjs`. */
-const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://crosswell.io').replace(/\/+$/, '')
+const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://prono.crosswell.io').replace(/\/+$/, '')
 
 /** '2026-10-30' → '2026-10-31'. */
 function lendemain(jour: string): string {

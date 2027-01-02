@@ -15,7 +15,7 @@
  * version que le code en cours.
  */
 export const URL_APPLICATION: string =
-  import.meta.env.VITE_URL_APPLICATION ?? 'https://crosswell-pronostics.vercel.app'
+  import.meta.env.VITE_URL_APPLICATION ?? 'https://app.prono.crosswell.io'
 export const URL_CONNEXION = `${URL_APPLICATION}/connexion`
 /** « Nos résultats » vit dans l'application : il faut un compte pour le lire. */
 export const URL_RESULTATS = `${URL_APPLICATION}/resultats`

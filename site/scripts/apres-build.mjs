@@ -61,7 +61,7 @@ const RUBRIQUE = teteRubrique()
  * définitif est tranché — `robots.txt`, `sitemap.xml` et tous les `canonical`
  * en découlent.
  *
- * Par défaut : `crosswell.io`, le domaine de production depuis le 03/10/2026.
+ * Par défaut : `prono.crosswell.io`, qui remplace `crosswell.io` (redirigé en 301 page à page).
  * Le défaut était l'URL Vercel du projet, du temps où le domaine n'était pas
  * tranché : laissé en place, il faisait écrire des `canonical` en `.vercel.app`
  * sur les pages servies par le vrai domaine — le doublon exact que la balise
@@ -71,7 +71,7 @@ const RUBRIQUE = teteRubrique()
  * MÊME VALEUR DANS `api/resultats.ts`, qui pose les canoniques des pages de
  * résultats : les deux lisent `VITE_URL_SITE` et retombent sur le même défaut.
  */
-const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://crosswell.io').replace(/\/+$/, '')
+const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://prono.crosswell.io').replace(/\/+$/, '')
 
 const SUFFIXE = 'Crosswell Pronostics'
 

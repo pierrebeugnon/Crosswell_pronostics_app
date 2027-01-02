@@ -46,11 +46,12 @@ atterrit ailleurs, souvent sur `localhost`, et croit le service cassé.
 À déclarer dans **Redirect URLs** :
 
 ```
+https://app.prono.crosswell.io/**
 https://crosswell-pronostics.vercel.app/**
 http://localhost:5190/**
 ```
 
-et en **Site URL** : `https://crosswell-pronostics.vercel.app`.
+et en **Site URL** : `https://app.prono.crosswell.io`.
 
 (Le jour où le domaine définitif est tranché, ces trois valeurs changent — comme `VITE_URL_SITE`
 et l'`APP_URL` des fonctions Stripe.)

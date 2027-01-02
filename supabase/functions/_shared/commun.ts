@@ -200,7 +200,7 @@ export const admin: SupabaseClient = createClient(exiger('SUPABASE_URL'), exiger
 
 /**
  * Les origines de l'application, séparées par des virgules (`APP_URL`), par
- * exemple « https://crosswell-pronostics.vercel.app,http://localhost:5190 ».
+ * exemple « https://app.prono.crosswell.io,https://crosswell-pronostics.vercel.app ».
  * Les adresses de retour envoyées par l'app doivent en faire partie : sans ce
  * contrôle, la fonction servirait de redirection ouverte.
  *

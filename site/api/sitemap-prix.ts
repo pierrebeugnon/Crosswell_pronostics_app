@@ -9,7 +9,7 @@ import { CHEMIN_PRIX, chargerCalendrier, cheminPrix } from '../dist-serveur/entr
  */
 
 /** Même valeur que dans `api/resultats.ts` et `scripts/apres-build.mjs`. */
-const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://crosswell.io').replace(/\/+$/, '')
+const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://prono.crosswell.io').replace(/\/+$/, '')
 
 const entree = (chemin: string) => `  <url>\n    <loc>${ORIGINE}${chemin}</loc>\n  </url>`
 

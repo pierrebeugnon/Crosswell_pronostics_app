@@ -2,20 +2,20 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/fr", "destination": "https://crosswell.io/", "permanent": true },
-    { "source": "/fr/:chemin*", "destination": "https://crosswell.io/", "permanent": true },
-    { "source": "/en", "destination": "https://crosswell.io/", "permanent": true },
-    { "source": "/en/:chemin*", "destination": "https://crosswell.io/", "permanent": true },
+    { "source": "/fr", "destination": "https://prono.crosswell.io/", "permanent": true },
+    { "source": "/fr/:chemin*", "destination": "https://prono.crosswell.io/", "permanent": true },
+    { "source": "/en", "destination": "https://prono.crosswell.io/", "permanent": true },
+    { "source": "/en/:chemin*", "destination": "https://prono.crosswell.io/", "permanent": true },
     {
       "source": "/",
       "has": [{ "type": "host", "value": "www.crosswell.io" }],
-      "destination": "https://crosswell.io/",
+      "destination": "https://prono.crosswell.io/",
       "permanent": true
     },
     {
       "source": "/:chemin*",
       "has": [{ "type": "host", "value": "www.crosswell.io" }],
-      "destination": "https://crosswell.io/:chemin*",
+      "destination": "https://prono.crosswell.io/:chemin*",
       "permanent": true
     }
   ],

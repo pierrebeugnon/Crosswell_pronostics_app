@@ -59,7 +59,7 @@ const INDEXABLE = true
  * `scripts/apres-build.mjs` — d'où la même variable d'environnement, pour que
  * les deux ne puissent pas déclarer deux domaines différents.
  */
-const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://crosswell.io').replace(/\/+$/, '')
+const ORIGINE = (process.env.VITE_URL_SITE ?? 'https://prono.crosswell.io').replace(/\/+$/, '')
 
 /** Combien de journées le calendrier reçoit. Au-delà, personne ne défile. */
 const JOURNEES = 60
